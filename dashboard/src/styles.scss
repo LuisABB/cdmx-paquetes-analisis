@@ -143,12 +143,85 @@ label.campo {
 }
 
 input[type="search"],
+input[type="number"],
 select {
   min-width: 220px;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--linea);
   border-radius: 10px;
   background: white;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pills button {
+  border: 1px solid var(--linea);
+  background: white;
+  color: var(--marino);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+}
+
+.pills button.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: white;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e7f3f2;
+  color: var(--acento);
+}
+
+.badge.hueco {
+  background: #fff1e4;
+  color: #9a4b16;
+}
+
+.badge.top {
+  background: #e8eef6;
+  color: var(--marino);
+}
+
+.badge.venta {
+  background: #e8eef6;
+  color: var(--marino);
+}
+
+.badge.renta {
+  background: #fdeee4;
+  color: #9a4b16;
+}
+
+.chip-ok {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e5f4ea;
+  color: var(--ok);
+}
+
+.score-badge {
+  display: inline-flex;
+  min-width: 3.2rem;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0.15rem 0.4rem;
+  font-weight: 700;
+  background: #16324f;
+  color: white;
 }
 
 .aviso {

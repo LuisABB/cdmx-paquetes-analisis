@@ -15,6 +15,9 @@ REPORT_PATH = OUTPUT_DIR / "REPORTE_CDMX_PAQUETES.md"
 DASHBOARD_DIR = ROOT / "dashboard"
 DASHBOARD_DATA_PATH = DASHBOARD_DIR / "public" / "data" / "dashboard_data.json"
 DASHBOARD_GEO_DIR = DASHBOARD_DIR / "public" / "data" / "geo"
+TECNOCASA_LOCALES_JSON = DERIVED_DIR / "tecnocasa_locales_cdmx.json"
+TECNOCASA_LOCALES_CSV = DERIVED_DIR / "tecnocasa_locales_cdmx.csv"
+DASHBOARD_TECNOCASA_JSON = DASHBOARD_DIR / "public" / "data" / "tecnocasa_locales_cdmx.json"
 
 # Archivos de entrada verificados (copias locales de fuentes oficiales).
 FILES = {

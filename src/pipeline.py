@@ -31,7 +31,7 @@ from src.cleaning import (
     limpiar_poblacion_alcaldia,
 )
 from src.clustering import segmentar_alcaldias
-from src.config import FILES
+from src.config import DASHBOARD_TECNOCASA_JSON, FILES
 from src.dashboard_export import exportar_dashboard
 from src.extra import cargar_extras
 from src.features import (
@@ -248,4 +248,7 @@ def ejecutar() -> dict:
         "lider_balanceado": ranking_alc.sort_values("rank_balanceado").iloc[0]["alcaldia"],
         "extras": extras["avisos"],
         "chequeos_ok": bool(chequeos["ok"].all()),
+        "tecnocasa_json": (
+            str(DASHBOARD_TECNOCASA_JSON) if DASHBOARD_TECNOCASA_JSON.exists() else None
+        ),
     }
