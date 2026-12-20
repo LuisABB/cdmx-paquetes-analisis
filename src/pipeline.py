@@ -32,6 +32,7 @@ from src.cleaning import (
 )
 from src.clustering import segmentar_alcaldias
 from src.config import FILES
+from src.dashboard_export import exportar_dashboard
 from src.extra import cargar_extras
 from src.features import (
     agregar_colonia_cp,
@@ -213,8 +214,35 @@ def ejecutar() -> dict:
         }
     )
 
+    dashboard_json = exportar_dashboard(
+        {
+            "features_alcaldia": features_alc,
+            "ranking_alcaldias": ranking_alc,
+            "sensibilidad_alcaldias": sensibilidad,
+            "ranking_colonias": ranking_col,
+            "cluster": cluster,
+            "etup_mensual": mensual,
+            "etup_participacion": participacion,
+            "etup_estacionalidad": estac,
+            "etup_crecimiento_anual": crec_anual,
+            "etup_crecimiento_mensual": crec_mensual,
+            "censo": censo,
+            "conapo_serie": serie,
+            "conapo_cambio": conapo_cambio,
+            "piramide": piramide,
+            "anio_piramide": anio_piramide,
+            "indicadores": indicadores,
+            "extras": extras,
+            "n_asent_crudo": len(denue_asent_raw),
+            "n_asent_limpio": len(denue_asent),
+            "n_cp_problemas": len(cp_problemas),
+            "chequeos_ok": bool(chequeos["ok"].all()),
+        }
+    )
+
     return {
         "reporte": str(reporte),
+        "dashboard_json": str(dashboard_json),
         "k_clusters": cluster["k"],
         "silhouette": cluster["silhouette"],
         "lider_balanceado": ranking_alc.sort_values("rank_balanceado").iloc[0]["alcaldia"],

@@ -2,7 +2,7 @@
 
 Pipeline en Python, modular y reproducible, para tratar datos oficiales y comparar alcaldías y colonias de la Ciudad de México donde evaluar un local de recepción y entrega de paquetes.
 
-Este repositorio es de ciencia de datos para correr **en tu computadora**. No incluye ni publica una aplicación web.
+Este repositorio es de ciencia de datos para correr **en tu computadora**. El dashboard Angular también se usa en local; no se publica como aplicación web.
 
 Todo el análisis usa **solo** los archivos oficiales copiados en `data/`. No se inventan cifras.
 
@@ -15,13 +15,14 @@ Todo el análisis usa **solo** los archivos oficiales copiados en `data/`. No se
 5. Segmenta alcaldías con K-Means (Silhouette), clustering jerárquico y PCA 2D.
 6. Resume tendencias de transporte INEGI ETUP 2022–2025 (mensual, anual, participación, crecimiento interanual y estacionalidad).
 7. Arma el reporte de población: Censo 2010–2020 por alcaldía y CONAPO 2020–2030 (cambio anual y diario promedio).
-8. Genera `outputs/charts/*.png`, `outputs/tables/*.csv` y `outputs/REPORTE_CDMX_PAQUETES.md`.
+8. Genera `outputs/charts/*.png`, `outputs/tables/*.csv`, `outputs/REPORTE_CDMX_PAQUETES.md` y `dashboard/public/data/dashboard_data.json`.
 
 Si existen archivos en `data/extra/` (afluencia diaria de Metro y Metrobús, o proyecciones municipales CONAPO), el pipeline los integra solo.
 
 ## Requisitos
 
 - Python 3.10 o superior
+- Node.js 20 o superior (solo para el dashboard Angular)
 - Conexión a internet **solo** para instalar dependencias (y, si quieres, para el script opcional de datos extra)
 
 ## Instalación
@@ -65,8 +66,34 @@ Al terminar revisa:
 - `outputs/REPORTE_CDMX_PAQUETES.md`
 - `outputs/tables/`
 - `outputs/charts/`
+- `dashboard/public/data/dashboard_data.json`
 
 El pipeline no necesita internet: lee `data/raw/` y `data/derived/`.
+
+## Dashboard interactivo en Angular
+
+El tablero lee **solo** el JSON generado por el pipeline. El archivo ya viene en el repositorio para que puedas abrir el dashboard aunque todavía no hayas vuelto a correr Python.
+
+```bash
+python run_pipeline.py
+cd dashboard
+npm install
+npm start
+```
+
+Luego abre [http://localhost:4200](http://localhost:4200).
+
+Vistas incluidas:
+
+- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías.
+- Alcaldías, colonias y códigos postales, clusters/PCA, transporte ETUP, evolución poblacional y fuentes.
+
+Para recompilar:
+
+```bash
+cd dashboard
+npm run build
+```
 
 ## Pruebas
 
@@ -108,6 +135,7 @@ src/               Módulos del pipeline
 tests/             Pruebas pytest
 run_pipeline.py    Ejecuta todo el flujo
 outputs/           Tablas, gráficas y reporte (se regeneran al correr)
+dashboard/         Tablero Angular local; consume public/data/dashboard_data.json
 ```
 
 Módulos principales:
@@ -124,6 +152,7 @@ Módulos principales:
 | `src/extra.py` | Integración automática de `data/extra/` |
 | `src/charts.py` | Gráficas PNG |
 | `src/report.py` | Reporte en español |
+| `src/dashboard_export.py` | JSON tipado para el dashboard Angular |
 
 ## Fuentes y limitaciones
 

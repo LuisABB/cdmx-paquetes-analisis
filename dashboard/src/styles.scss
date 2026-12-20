@@ -1,0 +1,172 @@
+:root {
+  --fondo: #f4f1ea;
+  --papel: #fffdf8;
+  --tinta: #1c2430;
+  --suave: #5c6773;
+  --linea: #ddd4c4;
+  --acento: #0f6e6b;
+  --acento-2: #c45c26;
+  --marino: #16324f;
+  --ok: #2f7d4a;
+  --sombra: 0 10px 30px rgba(22, 50, 79, 0.08);
+  --radio: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Source Serif 4", Georgia, serif;
+  margin: 0 0 0.4rem;
+}
+
+p {
+  margin: 0 0 0.8rem;
+  color: var(--suave);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--acento);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.pagina {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.tarjeta {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.1rem 1.2rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.kpi strong {
+  display: block;
+  font-size: 1.45rem;
+  color: var(--marino);
+}
+
+.kpi span {
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tabla-wrap {
+  overflow: auto;
+  max-height: 560px;
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabla-ancha td,
+.tabla-ancha th {
+  white-space: normal;
+  vertical-align: top;
+}
+
+.tabla-ancha td:nth-child(2) {
+  min-width: 280px;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f7f3ea;
+  cursor: pointer;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: end;
+}
+
+label.campo {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+input[type="search"],
+select {
+  min-width: 220px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: white;
+}
+
+.aviso {
+  background: #fff4e8;
+  border: 1px solid #efd2b5;
+  color: #7a4318;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+}
+
+@media (max-width: 1100px) {
+  .kpis,
+  .dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .kpis,
+  .dos {
+    grid-template-columns: 1fr;
+  }
+}

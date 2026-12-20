@@ -11,6 +11,8 @@ OUTPUT_DIR = ROOT / "outputs"
 CHARTS_DIR = OUTPUT_DIR / "charts"
 TABLES_DIR = OUTPUT_DIR / "tables"
 REPORT_PATH = OUTPUT_DIR / "REPORTE_CDMX_PAQUETES.md"
+DASHBOARD_DIR = ROOT / "dashboard"
+DASHBOARD_DATA_PATH = DASHBOARD_DIR / "public" / "data" / "dashboard_data.json"
 
 # Archivos de entrada verificados (copias locales de fuentes oficiales).
 FILES = {

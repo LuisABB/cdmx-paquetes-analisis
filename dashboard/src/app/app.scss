@@ -1,0 +1,74 @@
+.marco {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.lateral {
+  background: #16324f;
+  color: #f4efe6;
+  padding: 1.4rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.marca h1 {
+  color: white;
+  font-size: 1.7rem;
+}
+
+.marca p,
+.meta,
+.ojo {
+  color: #d5deea;
+}
+
+.ojo {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+nav a {
+  color: #f4efe6;
+  text-decoration: none;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+}
+
+nav a.activo,
+nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.contenido {
+  padding: 1.3rem 1.4rem 2rem;
+  min-width: 0;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+@media (max-width: 960px) {
+  .marco {
+    grid-template-columns: 1fr;
+  }
+
+  .lateral {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
