@@ -33,6 +33,8 @@ FILES = {
     "geo_coords_colonias": GEO_DIR / "denue_asentamientos_coords.csv",
     "geo_metro": GEO_DIR / "cdmx_metro_lineas.geojson",
     "geo_metrobus": GEO_DIR / "cdmx_metrobus_lineas.geojson",
+    "geo_metro_estaciones": GEO_DIR / "cdmx_metro_estaciones.geojson",
+    "geo_metrobus_estaciones": GEO_DIR / "cdmx_metrobus_estaciones.geojson",
     "geo_sources": GEO_DIR / "geo_sources.json",
 }
 
@@ -40,6 +42,8 @@ GEOJSON_DASHBOARD = (
     "cdmx_alcaldias.geojson",
     "cdmx_metro_lineas.geojson",
     "cdmx_metrobus_lineas.geojson",
+    "cdmx_metro_estaciones.geojson",
+    "cdmx_metrobus_estaciones.geojson",
 )
 
 # Caja de validación WGS84 documentada en data/geo/geo_sources.json.

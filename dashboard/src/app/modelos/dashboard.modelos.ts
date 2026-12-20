@@ -232,6 +232,8 @@ export interface DashboardData {
     n_alcaldias: number;
     n_lineas_metro: number;
     n_lineas_metrobus: number;
+    n_estaciones_metro: number;
+    n_estaciones_metrobus: number;
     nota: string;
     fuentes: {
       archivo: string;

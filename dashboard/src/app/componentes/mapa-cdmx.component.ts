@@ -36,6 +36,24 @@ interface ColeccionLineas {
   features: LineaTransporte[];
 }
 
+interface EstacionTransporte {
+  type: string;
+  properties: {
+    sistema: string;
+    linea: string;
+    linea_corta: string;
+    nombre: string;
+    color: string;
+    correspondencias: string[];
+  };
+  geometry: GeoJSON.Point;
+}
+
+interface ColeccionEstaciones {
+  type: string;
+  features: EstacionTransporte[];
+}
+
 interface ColeccionAlcaldias {
   type: string;
   features: Array<{
@@ -81,6 +99,7 @@ interface ColeccionAlcaldias {
         <div>
           <strong>Transporte</strong>
           <p><i class="linea metro"></i> Metro (trazo sólido) · <i class="linea metrobus"></i> Metrobús (trazo discontinuo)</p>
+          <p><i class="estacion"></i> Círculos blancos con borde de color: estaciones</p>
         </div>
       </div>
       @if (errorCarga()) {
@@ -130,6 +149,15 @@ interface ColeccionAlcaldias {
     .punto.top { width: 14px; height: 14px; background: #16324f; }
     .linea { width: 28px; height: 0; border-top: 3px solid #e07a2f; }
     .linea.metrobus { border-top: 2px dashed #c0392b; }
+    .estacion {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #e07a2f;
+      vertical-align: middle;
+    }
     .boton {
       border: 0;
       background: #0f6e6b;
@@ -162,6 +190,8 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
   private capaZonas: L.LayerGroup | null = null;
   private capaMetro: L.GeoJSON | null = null;
   private capaMetrobus: L.GeoJSON | null = null;
+  private capaEstacionesMetro: L.GeoJSON | null = null;
+  private capaEstacionesMetrobus: L.GeoJSON | null = null;
   private alcaldiasGeo: ColeccionAlcaldias | null = null;
   private vistaLista = false;
 
@@ -192,6 +222,16 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
       attribution: '&copy; OpenStreetMap',
       maxZoom: 18,
     }).addTo(this.mapa);
+    this.mapa.createPane('lineasTransporte');
+    this.mapa.createPane('estacionesTransporte');
+    this.mapa.createPane('zonasPrioritarias');
+    const paneLineas = this.mapa.getPane('lineasTransporte');
+    const paneEstaciones = this.mapa.getPane('estacionesTransporte');
+    const paneZonas = this.mapa.getPane('zonasPrioritarias');
+    if (paneLineas) paneLineas.style.zIndex = '410';
+    if (paneEstaciones) paneEstaciones.style.zIndex = '450';
+    if (paneZonas) paneZonas.style.zIndex = '650';
+    this.mapa.on('zoomend', () => this.actualizarRadiosEstaciones());
     this.vistaLista = true;
     void this.cargarCapas();
     setTimeout(() => this.mapa?.invalidateSize(), 80);
@@ -227,16 +267,19 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
 
   private async cargarCapas(): Promise<void> {
     try {
-      const [alcaldias, metro, metrobus] = await Promise.all([
+      const [alcaldias, metro, metrobus, metroEst, metrobusEst] = await Promise.all([
         fetch('/data/geo/cdmx_alcaldias.geojson').then((r) => r.json() as Promise<ColeccionAlcaldias>),
         fetch('/data/geo/cdmx_metro_lineas.geojson').then((r) => r.json() as Promise<ColeccionLineas>),
         fetch('/data/geo/cdmx_metrobus_lineas.geojson').then((r) => r.json() as Promise<ColeccionLineas>),
+        fetch('/data/geo/cdmx_metro_estaciones.geojson').then((r) => r.json() as Promise<ColeccionEstaciones>),
+        fetch('/data/geo/cdmx_metrobus_estaciones.geojson').then((r) => r.json() as Promise<ColeccionEstaciones>),
       ]);
       this.alcaldiasGeo = alcaldias;
       if (!this.mapa) {
         return;
       }
       this.capaMetro = L.geoJSON(metro as GeoJSON.GeoJsonObject, {
+        pane: 'lineasTransporte',
         style: (feat) => ({
           color: feat?.properties?.color ?? '#333333',
           weight: 4,
@@ -245,6 +288,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
         onEachFeature: (feat, layer) => this.enlazarLinea(feat as LineaTransporte, layer),
       });
       this.capaMetrobus = L.geoJSON(metrobus as GeoJSON.GeoJsonObject, {
+        pane: 'lineasTransporte',
         style: (feat) => ({
           color: feat?.properties?.color ?? '#333333',
           weight: 2.5,
@@ -253,6 +297,8 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
         }),
         onEachFeature: (feat, layer) => this.enlazarLinea(feat as LineaTransporte, layer),
       });
+      this.capaEstacionesMetro = this.crearCapaEstaciones(metroEst, 'metro');
+      this.capaEstacionesMetrobus = this.crearCapaEstaciones(metrobusEst, 'metrobus');
       this.pintarCapas();
       this.centrar();
     } catch {
@@ -270,6 +316,8 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     this.capaZonas?.remove();
     this.capaMetro?.remove();
     this.capaMetrobus?.remove();
+    this.capaEstacionesMetro?.remove();
+    this.capaEstacionesMetrobus?.remove();
 
     const porCve = new Map(this.ranking().map((fila) => [fila.cve_alcaldia, fila]));
     const scores = this.ranking().map((fila) => fila.score_vivo);
@@ -310,6 +358,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
       }
       const top10 = this.rankZona(zona) <= 10;
       const marca = L.circleMarker([zona.latitud, zona.longitud], {
+        pane: 'zonasPrioritarias',
         radius: top10 ? 9 : 6,
         color: '#ffffff',
         weight: 1.5,
@@ -338,9 +387,73 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     if (this.verMetro() && this.capaMetro) {
       this.capaMetro.addTo(this.mapa);
     }
+    if (this.verMetrobus() && this.capaEstacionesMetrobus) {
+      this.capaEstacionesMetrobus.addTo(this.mapa);
+    }
+    if (this.verMetro() && this.capaEstacionesMetro) {
+      this.capaEstacionesMetro.addTo(this.mapa);
+    }
     if (this.verZonas() && this.capaZonas) {
       this.capaZonas.addTo(this.mapa);
     }
+    this.actualizarRadiosEstaciones();
+  }
+
+  private crearCapaEstaciones(
+    coleccion: ColeccionEstaciones,
+    sistema: 'metro' | 'metrobus',
+  ): L.GeoJSON {
+    return L.geoJSON(coleccion as GeoJSON.GeoJsonObject, {
+      pane: 'estacionesTransporte',
+      pointToLayer: (feat, latlng) =>
+        L.circleMarker(latlng, {
+          pane: 'estacionesTransporte',
+          radius: this.radioEstacion(sistema),
+          fillColor: '#ffffff',
+          fillOpacity: 1,
+          color: feat.properties?.color ?? '#333333',
+          weight: sistema === 'metro' ? 2 : 1.5,
+        }),
+      onEachFeature: (feat, layer) =>
+        this.enlazarEstacion(feat as EstacionTransporte, layer),
+    });
+  }
+
+  private radioEstacion(sistema: 'metro' | 'metrobus'): number {
+    const zoom = this.mapa?.getZoom() ?? 11;
+    if (sistema === 'metro') {
+      if (zoom >= 15) return 6;
+      if (zoom >= 13) return 5;
+      return 3.5;
+    }
+    if (zoom >= 15) return 5;
+    if (zoom >= 13) return 4;
+    return 2.5;
+  }
+
+  private actualizarRadiosEstaciones(): void {
+    this.capaEstacionesMetro?.eachLayer((layer) => {
+      if (layer instanceof L.CircleMarker) {
+        layer.setRadius(this.radioEstacion('metro'));
+      }
+    });
+    this.capaEstacionesMetrobus?.eachLayer((layer) => {
+      if (layer instanceof L.CircleMarker) {
+        layer.setRadius(this.radioEstacion('metrobus'));
+      }
+    });
+  }
+
+  private enlazarEstacion(feat: EstacionTransporte, layer: L.Layer): void {
+    const props = feat.properties;
+    const titulo = `${props.sistema} · ${props.linea} — ${props.nombre}`;
+    const correspondencias = props.correspondencias ?? [];
+    const extra =
+      correspondencias.length > 1
+        ? `<br>Transbordo: ${correspondencias.join(', ')}`
+        : '';
+    layer.bindTooltip(titulo, { sticky: true });
+    layer.bindPopup(`<strong>${titulo}</strong>${extra}`);
   }
 
   private zonasVisibles(): Colonia[] {

@@ -80,6 +80,8 @@ def test_pipeline_exporta_json_dashboard():
     assert (DASHBOARD_GEO_DIR / "cdmx_alcaldias.geojson").exists()
     assert (DASHBOARD_GEO_DIR / "cdmx_metro_lineas.geojson").exists()
     assert (DASHBOARD_GEO_DIR / "cdmx_metrobus_lineas.geojson").exists()
+    assert (DASHBOARD_GEO_DIR / "cdmx_metro_estaciones.geojson").exists()
+    assert (DASHBOARD_GEO_DIR / "cdmx_metrobus_estaciones.geojson").exists()
     alcaldias_geo = json.loads(
         (DASHBOARD_GEO_DIR / "cdmx_alcaldias.geojson").read_text(encoding="utf-8")
     )
@@ -89,12 +91,22 @@ def test_pipeline_exporta_json_dashboard():
     metrobus_geo = json.loads(
         (DASHBOARD_GEO_DIR / "cdmx_metrobus_lineas.geojson").read_text(encoding="utf-8")
     )
+    metro_est = json.loads(
+        (DASHBOARD_GEO_DIR / "cdmx_metro_estaciones.geojson").read_text(encoding="utf-8")
+    )
+    metrobus_est = json.loads(
+        (DASHBOARD_GEO_DIR / "cdmx_metrobus_estaciones.geojson").read_text(encoding="utf-8")
+    )
     assert len(alcaldias_geo["features"]) == 16
     assert len(metro_geo["features"]) == 12
     assert len(metrobus_geo["features"]) == 7
+    assert len(metro_est["features"]) == 195
+    assert len(metrobus_est["features"]) == 290
     assert payload["geo"]["n_alcaldias"] == 16
     assert payload["geo"]["n_lineas_metro"] == 12
     assert payload["geo"]["n_lineas_metrobus"] == 7
+    assert payload["geo"]["n_estaciones_metro"] == 195
+    assert payload["geo"]["n_estaciones_metrobus"] == 290
     assert payload["fuentes"]["geograficas"]
 
     clustering = payload["clustering"]

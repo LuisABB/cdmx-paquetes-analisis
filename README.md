@@ -170,7 +170,7 @@ Puntos importantes:
 - Censo 2020 es el último conteo. CONAPO cubre la entidad; la proyección por alcaldía es opcional.
 - ETUP llega a marzo de 2025 y no desagrega estaciones.
 - La densidad calculada con el área del Marco Geoestadístico 2020 puede diferir un poco de la cifra publicada del Censo.
-- El mapa usa polígonos INEGI MG 2020, medianas de coordenadas DENUE 11_2026 por asentamiento y CP, y trazos GTFS SEMOVI de octubre 2022. Si una zona no tiene coordenada válida, no se dibuja.
+- El mapa usa polígonos INEGI MG 2020, medianas de coordenadas DENUE 11_2026 por asentamiento y CP, y líneas más estaciones GTFS SEMOVI de octubre 2022 (195 del Metro y 290 del Metrobús). Si una zona no tiene coordenada válida, no se dibuja.
 
 ## Licencia de los datos
 

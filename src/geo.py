@@ -93,6 +93,8 @@ def copiar_geojson_dashboard(destino: Path | None = None) -> Path:
                 "cdmx_alcaldias.geojson": "geo_alcaldias",
                 "cdmx_metro_lineas.geojson": "geo_metro",
                 "cdmx_metrobus_lineas.geojson": "geo_metrobus",
+                "cdmx_metro_estaciones.geojson": "geo_metro_estaciones",
+                "cdmx_metrobus_estaciones.geojson": "geo_metrobus_estaciones",
             }[nombre]
         ]
         shutil.copy2(origen, carpeta / nombre)
@@ -108,6 +110,10 @@ def resumen_geo() -> dict[str, Any]:
     alcaldias = json.loads(Path(FILES["geo_alcaldias"]).read_text(encoding="utf-8"))
     metro = json.loads(Path(FILES["geo_metro"]).read_text(encoding="utf-8"))
     metrobus = json.loads(Path(FILES["geo_metrobus"]).read_text(encoding="utf-8"))
+    metro_est = json.loads(Path(FILES["geo_metro_estaciones"]).read_text(encoding="utf-8"))
+    metrobus_est = json.loads(
+        Path(FILES["geo_metrobus_estaciones"]).read_text(encoding="utf-8")
+    )
     archivos = []
     for item in fuentes.get("archivos", []):
         archivos.append(
@@ -124,17 +130,22 @@ def resumen_geo() -> dict[str, Any]:
         "n_alcaldias": len(alcaldias.get("features", [])),
         "n_lineas_metro": len(metro.get("features", [])),
         "n_lineas_metrobus": len(metrobus.get("features", [])),
+        "n_estaciones_metro": len(metro_est.get("features", [])),
+        "n_estaciones_metrobus": len(metrobus_est.get("features", [])),
         "archivos_tablero": [
             "data/geo/cdmx_alcaldias.geojson",
             "data/geo/cdmx_metro_lineas.geojson",
             "data/geo/cdmx_metrobus_lineas.geojson",
+            "data/geo/cdmx_metro_estaciones.geojson",
+            "data/geo/cdmx_metrobus_estaciones.geojson",
         ],
         "fuentes": archivos,
         "nota": (
             "Los polígonos de alcaldías vienen del Marco Geoestadístico 2020. "
             "Las coordenadas de colonias son la mediana real de latitud y longitud "
-            "DENUE 11_2026 por asentamiento y CP. Las líneas de Metro y Metrobús "
-            "salen del GTFS oficial de SEMOVI (octubre 2022). "
+            "DENUE 11_2026 por asentamiento y CP. Las líneas y estaciones de Metro "
+            "y Metrobús salen del GTFS oficial de SEMOVI (octubre 2022): "
+            "195 estaciones del Metro y 290 del Metrobús. "
             "Si una zona no tiene coordenadas válidas, no se dibuja el punto."
         ),
     }
