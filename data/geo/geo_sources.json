@@ -1,0 +1,258 @@
+{
+  "generado": "2026-12-20 (hora CDMX)",
+  "crs": "WGS84 EPSG:4326 (coordenadas lon, lat; GeoJSON RFC 7946)",
+  "bbox_validacion": {
+    "lat": [
+      19,
+      19.65
+    ],
+    "lon": [
+      -99.45,
+      -98.9
+    ]
+  },
+  "archivos": [
+    {
+      "archivo": "/workspace/cdmx-paquetes-data/geo/cdmx_alcaldias.geojson",
+      "contenido": "Polígonos de las 16 alcaldías de CDMX",
+      "fuente": "INEGI – Marco Geoestadístico 2020 integrado, capa de municipios/alcaldías de CDMX",
+      "archivo_origen": "/workspace/cdmx-paquetes-data/data/raw/poblacion/marco_geoestadistico_2020/cdmx_alcaldias_mg2020.gpkg",
+      "url_origen": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/mg_2020_integrado.zip",
+      "crs_origen": "MEXICO_ITRF_2008_LCC (Lambert cónica conforme, ITRF2008)",
+      "procesamiento": "Reproyección a EPSG:4326 con geopandas; simplify(0.0005, preserve_topology=True); centroide planar calculado en la proyección original y transformado a EPSG:4326; nombres tomados de data/derived/poblacion_densidad_por_alcaldia_censo2010_2020.csv",
+      "propiedades": [
+        "cve_alcaldia",
+        "alcaldia",
+        "centroid_lat",
+        "centroid_lon"
+      ],
+      "features": 16,
+      "tamano_bytes": 49077,
+      "sha256": "33507f9fab281cc418b447b96215751aae4393cf98df17017d6dc6cb8e7cfa7c",
+      "validacion": {
+        "dentro_bbox_cdmx": true,
+        "geometrias_validas": true,
+        "centroides_dentro_de_su_alcaldia": true,
+        "nombres_coinciden_con_csv_poblacion": true,
+        "rango_lat": [
+          19.04823,
+          19.59275
+        ],
+        "rango_lon": [
+          -99.36492,
+          -98.9403
+        ]
+      }
+    },
+    {
+      "archivo": "/workspace/cdmx-paquetes-data/geo/denue_asentamientos_coords.csv",
+      "contenido": "Coordenada representativa (mediana de latitud y longitud) por (cve_alcaldia, alcaldia, asentamiento, codigo_postal) y conteo de establecimientos",
+      "fuente": "INEGI – DENUE 11_2026, Ciudad de México",
+      "archivo_origen": "/workspace/cdmx-paquetes-data/data/raw/denue/conjunto_de_datos/denue_inegi_09_.csv (latin1)",
+      "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_09_csv.zip",
+      "procesamiento": "CVE_MUN -> cve_alcaldia (3 dígitos); COD_POSTAL -> codigo_postal (5 dígitos); filtro de coordenadas válidas lat 19.0–19.65 y lon -99.45 a -98.90; mediana por grupo; salida UTF-8",
+      "columnas": [
+        "cve_alcaldia",
+        "alcaldia",
+        "asentamiento",
+        "codigo_postal",
+        "latitud",
+        "longitud",
+        "establecimientos_con_coords"
+      ],
+      "filas": 9303,
+      "establecimientos_incluidos": 463738,
+      "establecimientos_descartados_coordenadas_invalidas": 2,
+      "tamano_bytes": 598742,
+      "sha256": "cd3a93a783b9ee7342b66fe1cca684c2f11e70525613a47a650c0f241eb4e67c",
+      "validacion": {
+        "dentro_bbox_cdmx": true,
+        "rango_lat": [
+          19.114837,
+          19.578009
+        ],
+        "rango_lon": [
+          -99.354395,
+          -98.951743
+        ],
+        "puntos_dentro_de_alguna_alcaldia": 9280,
+        "puntos_dentro_de_su_propia_alcaldia": 9217
+      },
+      "notas": "2 filas sin código postal en el DENUE original (Tlalpan/PARAJE TETENCO y Benito Juárez/SANTA CRUZ ATOYAC) se dejan con codigo_postal vacío. Algunos códigos postales del DENUE vienen mal capturados (p. ej. 00142, o CP de otros estados); se conservan tal cual, rellenados a 5 dígitos. 23 puntos caen fuera de todos los polígonos y 63 caen en otra alcaldía: son medianas de grupos pequeños (a veces 1 establecimiento) cerca de límites, más el efecto de la simplificación de polígonos."
+    },
+    {
+      "archivo": "/workspace/cdmx-paquetes-data/geo/cdmx_metro_lineas.geojson",
+      "contenido": "Trazos de las 12 líneas del STC Metro (1–9, A, B, 12)",
+      "fuente": "SEMOVI – GTFS estático de la Ciudad de México (shapes.txt), Portal de Datos Abiertos CDMX, versión del 31 de octubre de 2022",
+      "url_origen": "https://datos.cdmx.gob.mx/dataset/gtfs",
+      "url_descarga": "http://web.archive.org/web/20220811040822id_/https://datos.cdmx.gob.mx/dataset/75538d96-3ade-4bc5-ae7d-d85595e4522d/resource/32ed1b6b-41cd-49b3-b7f0-b57acb0eb819/download/gtfs-2.zip",
+      "nota_descarga": "datos.cdmx.gob.mx responde 403 desde este servidor; se usó la copia archivada en Wayback Machine (captura del 2022-08-11) del zip oficial gtfs-2.zip.",
+      "sha256_zip": "33546666a58cc97a487857ee79937ae4ee46db566d64879d3c3be2f1d6fdebd3",
+      "procesamiento": "Un trazo por línea (shape de direction 0; ambos sentidos son idénticos), unión con linemerge, simplify(0.00003°) con shapely, coordenadas a 6 decimales; colores = route_color oficial del GTFS",
+      "propiedades": [
+        "sistema",
+        "linea",
+        "nombre",
+        "color",
+        "recorrido",
+        "trazos_gtfs",
+        "num_trazos"
+      ],
+      "features": 12,
+      "lineas": [
+        "Línea 1",
+        "Línea 2",
+        "Línea 3",
+        "Línea 4",
+        "Línea 5",
+        "Línea 6",
+        "Línea 7",
+        "Línea 8",
+        "Línea 9",
+        "Línea A",
+        "Línea B",
+        "Línea 12"
+      ],
+      "tamano_bytes": 19649,
+      "sha256": "989c5fd3924de7ac6b92fcf806e31590c9d29901bd60b4020e5faaed97b57917",
+      "validacion": {
+        "dentro_bbox_cdmx": true,
+        "geometrias_validas": true,
+        "rango_lat": [
+          19.28602,
+          19.53451
+        ],
+        "rango_lon": [
+          -99.21584,
+          -98.96094
+        ],
+        "max_desviacion_vs_original_m": 3.19
+      },
+      "notas": "Las líneas 2 (Cuatro Caminos), A (La Paz) y B (Ciudad Azteca) terminan en el Estado de México; esos tramos se conservan y siguen dentro del bbox de validación."
+    },
+    {
+      "archivo": "/workspace/cdmx-paquetes-data/geo/cdmx_metrobus_lineas.geojson",
+      "contenido": "Trazos de las 7 líneas del Metrobús (1–7), incluyendo ambos sentidos y ramales/servicios de cada línea",
+      "fuente": "SEMOVI – GTFS estático de la Ciudad de México (shapes.txt), Portal de Datos Abiertos CDMX, versión del 31 de octubre de 2022",
+      "url_origen": "https://datos.cdmx.gob.mx/dataset/gtfs",
+      "url_descarga": "http://web.archive.org/web/20220811040822id_/https://datos.cdmx.gob.mx/dataset/75538d96-3ade-4bc5-ae7d-d85595e4522d/resource/32ed1b6b-41cd-49b3-b7f0-b57acb0eb819/download/gtfs-2.zip",
+      "sha256_zip": "33546666a58cc97a487857ee79937ae4ee46db566d64879d3c3be2f1d6fdebd3",
+      "procesamiento": "Todos los shapes de cada línea (sentidos y variantes de servicio), unión con linemerge en MultiLineString, simplify(0.00003°) con shapely, coordenadas a 6 decimales; colores = route_color oficial del GTFS. Se excluyen los servicios emergentes de Metrobús 'SE L12' (sustitución temporal de la Línea 12 del Metro en 2022).",
+      "propiedades": [
+        "sistema",
+        "linea",
+        "nombre",
+        "color",
+        "recorrido",
+        "trazos_gtfs",
+        "num_trazos"
+      ],
+      "features": 7,
+      "lineas": [
+        "Línea 1",
+        "Línea 2",
+        "Línea 3",
+        "Línea 4",
+        "Línea 5",
+        "Línea 6",
+        "Línea 7"
+      ],
+      "tamano_bytes": 99377,
+      "sha256": "f82e00725126134bbb4467bb33c0be7fcdcef37dff9d0008e87b9709c8c52a61",
+      "validacion": {
+        "dentro_bbox_cdmx": true,
+        "geometrias_validas": true,
+        "rango_lat": [
+          19.27339,
+          19.52862
+        ],
+        "rango_lon": [
+          -99.1997,
+          -99.04681
+        ],
+        "max_desviacion_vs_original_m": 3.26
+      },
+      "notas": "GTFS de 2022: no incluye cambios posteriores de recorridos del Metrobús. Una copia más reciente incluida en el repo de Apimetro (GitHub galigaribaldi/Apimetro) trae rutas de apoyo posteriores (p. ej. Río Frío–Juárez, terminada en abril de 2025) y un shape asignado a la Línea 1 que en realidad recorre la Línea 3; por eso se prefirió el GTFS oficial."
+    },
+    {
+      "archivo": "data/geo/cdmx_metro_estaciones.geojson",
+      "contenido": "195 estaciones del STC Metro (Líneas 1–9, A, B, 12)",
+      "fuente": "SEMOVI – GTFS estático de la Ciudad de México (stops.txt / stop_times), Portal de Datos Abiertos CDMX, versión del 31 de octubre de 2022",
+      "url_origen": "https://datos.cdmx.gob.mx/dataset/gtfs",
+      "url_descarga": "http://web.archive.org/web/20220811040822id_/https://datos.cdmx.gob.mx/dataset/75538d96-3ade-4bc5-ae7d-d85595e4522d/resource/32ed1b6b-41cd-49b3-b7f0-b57acb0eb819/download/gtfs-2.zip",
+      "procesamiento": "Una estación por línea a partir de stops del GTFS; correspondencias = líneas que comparten transbordo; colores = route_color oficial; WGS84",
+      "propiedades": [
+        "sistema",
+        "linea",
+        "linea_corta",
+        "nombre",
+        "color",
+        "correspondencias"
+      ],
+      "features": 195,
+      "tamano_bytes": 43591,
+      "sha256": "c66d2e20e58feb8dee63b5c33cc8a4342fe75b471dd3c0a0c1e65ea5209f7322",
+      "validacion": {
+        "dentro_bbox_cdmx": true,
+        "geometrias_validas": true
+      },
+      "notas": "Las estaciones de transbordo aparecen una vez por línea, con el color de esa línea. Algunas estaciones de las líneas 2, A y B quedan en el Estado de México, dentro del bbox de validación."
+    },
+    {
+      "archivo": "data/geo/cdmx_metrobus_estaciones.geojson",
+      "contenido": "290 estaciones del Metrobús (Líneas 1–7)",
+      "fuente": "SEMOVI – GTFS estático de la Ciudad de México (stops.txt / stop_times), Portal de Datos Abiertos CDMX, versión del 31 de octubre de 2022",
+      "url_origen": "https://datos.cdmx.gob.mx/dataset/gtfs",
+      "url_descarga": "http://web.archive.org/web/20220811040822id_/https://datos.cdmx.gob.mx/dataset/75538d96-3ade-4bc5-ae7d-d85595e4522d/resource/32ed1b6b-41cd-49b3-b7f0-b57acb0eb819/download/gtfs-2.zip",
+      "procesamiento": "Una estación por línea a partir de stops del GTFS; correspondencias = líneas de Metrobús con transbordo; colores = route_color oficial; WGS84",
+      "propiedades": [
+        "sistema",
+        "linea",
+        "linea_corta",
+        "nombre",
+        "color",
+        "correspondencias"
+      ],
+      "features": 290,
+      "tamano_bytes": 65650,
+      "sha256": "bede43a74d0b2a3dbc93f520f55433fcbd1a1038b14e8582e25bfba0762e7c8e",
+      "validacion": {
+        "dentro_bbox_cdmx": true,
+        "geometrias_validas": true
+      },
+      "notas": "GTFS de octubre 2022. Las estaciones de transbordo aparecen una vez por línea."
+    },
+    {
+      "archivo": "data/geo/cdmx_competencia_5_redes.geojson",
+      "contenido": "1,379 puntos de competencia directa: Mercado Libre (317), AMPM (46), Rapiboy (11), PuntoPost (704) y Pickit (301)",
+      "fuente": "Fuentes oficiales de cada red consultadas el 2026-12-20: flujo de entrega de Mercado Libre, localizador AMPM, lista oficial de Rapiboy proporcionada por el usuario, red PuntoPost y red Pickit",
+      "fecha_consulta": "2026-12-20",
+      "propiedades": [
+        "red",
+        "nombre",
+        "direccion",
+        "colonia",
+        "codigo_postal",
+        "alcaldia",
+        "entidad",
+        "en_cdmx",
+        "horario"
+      ],
+      "features": 1379,
+      "conteos": {
+        "Mercado Libre": 317,
+        "AMPM": 46,
+        "Rapiboy": 11,
+        "PuntoPost": 704,
+        "Pickit": 301
+      },
+      "tamano_bytes": 584538,
+      "sha256": "89e02b10c5791eefa056b965236bf15bfa8b5d28921a7b4be53ee6e38db7c540",
+      "notas": "Pickit: posible tope de 600 puntos a nivel nacional en la consulta. Mercado Libre: barrido oficial del flujo de entrega. Rapiboy: lista oficial proporcionada por el usuario (5 puntos en CDMX y 6 en Estado de México). AMPM, PuntoPost y Pickit: puntos en CDMX según la consulta del 2026-12-20. Coordenadas en WGS84; no se inventaron puntos."
+    }
+  ],
+  "descartes_fuentes": {
+    "OpenStreetMap Overpass API": "overpass-api.de sin conexión (curl error 35), mirrors kumi.systems y private.coffee devolvieron HTTP 500",
+    "Shapefiles/KMZ oficiales de líneas del Metro y Metrobús (datos.cdmx.gob.mx)": "HTTP 403 directo y sin copia en Wayback Machine"
+  }
+}

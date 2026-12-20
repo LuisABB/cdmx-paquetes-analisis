@@ -6,12 +6,25 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.config import CHARTS_DIR, FILES, OUTPUT_DIR, TABLES_DIR
+from src.config import (
+    CHARTS_DIR,
+    DASHBOARD_DATA_PATH,
+    DASHBOARD_GEO_DIR,
+    FILES,
+    OUTPUT_DIR,
+    TABLES_DIR,
+)
 
 
 def asegurar_directorios() -> None:
     """Crea las carpetas de salida si no existen."""
-    for ruta in (OUTPUT_DIR, CHARTS_DIR, TABLES_DIR):
+    for ruta in (
+        OUTPUT_DIR,
+        CHARTS_DIR,
+        TABLES_DIR,
+        DASHBOARD_DATA_PATH.parent,
+        DASHBOARD_GEO_DIR,
+    ):
         ruta.mkdir(parents=True, exist_ok=True)
 
 

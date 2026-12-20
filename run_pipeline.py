@@ -18,6 +18,7 @@ def main() -> int:
     resumen = ejecutar()
     print("Pipeline terminado.")
     print(f"  Reporte: {resumen['reporte']}")
+    print(f"  Dashboard JSON: {resumen['dashboard_json']}")
     print(f"  Alcaldía líder (balanceado): {resumen['lider_balanceado']}")
     print(f"  Clusters K-Means: k={resumen['k_clusters']}  silhouette={resumen['silhouette']:.3f}")
     print(f"  Chequeos de calidad: {'OK' if resumen['chequeos_ok'] else 'FALLA'}")

@@ -26,3 +26,8 @@ data/extra/*.zip
 data/extra/*.json
 !data/extra/.gitkeep
 !data/extra/README.md
+
+# Dashboard Angular (se instala en local)
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.angular/

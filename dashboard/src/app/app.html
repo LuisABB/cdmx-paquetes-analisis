@@ -1,0 +1,30 @@
+<div class="marco">
+  <aside class="lateral">
+    <div class="marca">
+      <p class="ojo">CDMX · datos oficiales</p>
+      <h1>Punto de paquetes</h1>
+      <p>Tablero local conectado al JSON de <code>run_pipeline.py</code>.</p>
+    </div>
+    <nav>
+      @for (enlace of enlaces; track enlace.ruta) {
+        <a [routerLink]="enlace.ruta" routerLinkActive="activo">{{ enlace.texto }}</a>
+      }
+    </nav>
+    @if (datos.datos(); as payload) {
+      <p class="meta">JSON generado: {{ payload.metadata.generado }}</p>
+    }
+  </aside>
+
+  <main class="contenido">
+    @if (datos.cargando()) {
+      <section class="tarjeta">
+        <h2>Cargando datos reales…</h2>
+        <p>Leyendo <code>dashboard/public/data/dashboard_data.json</code>.</p>
+      </section>
+    } @else if (datos.error(); as mensaje) {
+      <section class="aviso">{{ mensaje }}</section>
+    } @else {
+      <router-outlet />
+    }
+  </main>
+</div>
