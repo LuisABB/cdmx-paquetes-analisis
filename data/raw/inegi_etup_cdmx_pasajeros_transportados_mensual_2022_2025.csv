@@ -1,0 +1,235 @@
+ANIO,ID_MES,TRANSPORTE,VARIABLE,ID_ENTIDAD,ID_MUNICIPIO,VALOR,ESTATUS
+2022,01,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,7652915,Cifras Definitivas
+2022,01,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,70563670,Cifras Definitivas
+2022,01,Tren Ligero,Pasajeros transportados,09,999,1325621,Cifras Definitivas
+2022,01,Trolebús,Pasajeros transportados,09,999,4308895,Cifras Definitivas
+2022,01,Metrobús,Pasajeros transportados,09,999,23643542,Cifras Definitivas
+2022,01,Cablebús,Pasajeros transportados,09,999,2908217,Cifras Definitivas
+2022,02,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,8239054,Cifras Definitivas
+2022,02,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,72052555,Cifras Definitivas
+2022,02,Tren Ligero,Pasajeros transportados,09,999,1618269,Cifras Definitivas
+2022,02,Trolebús,Pasajeros transportados,09,999,4491565,Cifras Definitivas
+2022,02,Metrobús,Pasajeros transportados,09,999,24694942,Cifras Definitivas
+2022,02,Cablebús,Pasajeros transportados,09,999,2911700,Cifras Definitivas
+2022,03,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,10337955,Cifras Definitivas
+2022,03,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,88358374,Cifras Definitivas
+2022,03,Tren Ligero,Pasajeros transportados,09,999,2075214,Cifras Definitivas
+2022,03,Trolebús,Pasajeros transportados,09,999,5311144,Cifras Definitivas
+2022,03,Metrobús,Pasajeros transportados,09,999,30270985,Cifras Definitivas
+2022,03,Cablebús,Pasajeros transportados,09,999,3462896,Cifras Definitivas
+2022,04,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,8482009,Cifras Definitivas
+2022,04,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,82897274,Cifras Definitivas
+2022,04,Tren Ligero,Pasajeros transportados,09,999,1868772,Cifras Definitivas
+2022,04,Trolebús,Pasajeros transportados,09,999,5071280,Cifras Definitivas
+2022,04,Metrobús,Pasajeros transportados,09,999,28239308,Cifras Definitivas
+2022,04,Cablebús,Pasajeros transportados,09,999,3240434,Cifras Definitivas
+2022,05,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,9978790,Cifras Definitivas
+2022,05,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,91245641,Cifras Definitivas
+2022,05,Tren Ligero,Pasajeros transportados,09,999,2119461,Cifras Definitivas
+2022,05,Trolebús,Pasajeros transportados,09,999,5731157,Cifras Definitivas
+2022,05,Metrobús,Pasajeros transportados,09,999,31750691,Cifras Definitivas
+2022,05,Cablebús,Pasajeros transportados,09,999,3533075,Cifras Definitivas
+2022,06,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,11138535,Cifras Definitivas
+2022,06,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,88424030,Cifras Definitivas
+2022,06,Tren Ligero,Pasajeros transportados,09,999,2009366,Cifras Definitivas
+2022,06,Trolebús,Pasajeros transportados,09,999,5595054,Cifras Definitivas
+2022,06,Metrobús,Pasajeros transportados,09,999,30637731,Cifras Definitivas
+2022,06,Cablebús,Pasajeros transportados,09,999,3042286,Cifras Definitivas
+2022,07,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,10339775,Cifras Definitivas
+2022,07,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,80680662,Cifras Definitivas
+2022,07,Tren Ligero,Pasajeros transportados,09,999,1781356,Cifras Definitivas
+2022,07,Trolebús,Pasajeros transportados,09,999,5848917,Cifras Definitivas
+2022,07,Metrobús,Pasajeros transportados,09,999,30743117,Cifras Definitivas
+2022,07,Cablebús,Pasajeros transportados,09,999,2637771,Cifras Definitivas
+2022,08,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,12678979,Cifras Definitivas
+2022,08,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,90184647,Cifras Definitivas
+2022,08,Tren Ligero,Pasajeros transportados,09,999,2171342,Cifras Definitivas
+2022,08,Trolebús,Pasajeros transportados,09,999,6560532,Cifras Definitivas
+2022,08,Metrobús,Pasajeros transportados,09,999,35001134,Cifras Definitivas
+2022,08,Cablebús,Pasajeros transportados,09,999,3032535,Cifras Definitivas
+2022,09,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,12195358,Cifras Definitivas
+2022,09,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,88794502,Cifras Definitivas
+2022,09,Tren Ligero,Pasajeros transportados,09,999,2206336,Cifras Definitivas
+2022,09,Trolebús,Pasajeros transportados,09,999,6440564,Cifras Definitivas
+2022,09,Metrobús,Pasajeros transportados,09,999,34331292,Cifras Definitivas
+2022,09,Cablebús,Pasajeros transportados,09,999,3591063,Cifras Definitivas
+2022,10,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,12933495,Cifras Definitivas
+2022,10,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,95094480,Cifras Definitivas
+2022,10,Tren Ligero,Pasajeros transportados,09,999,2327097,Cifras Definitivas
+2022,10,Trolebús,Pasajeros transportados,09,999,6497437,Cifras Definitivas
+2022,10,Metrobús,Pasajeros transportados,09,999,36520538,Cifras Definitivas
+2022,10,Cablebús,Pasajeros transportados,09,999,3785965,Cifras Definitivas
+2022,11,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,13075440,Cifras Definitivas
+2022,11,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,91831197,Cifras Definitivas
+2022,11,Tren Ligero,Pasajeros transportados,09,999,2267806,Cifras Definitivas
+2022,11,Trolebús,Pasajeros transportados,09,999,7515944,Cifras Definitivas
+2022,11,Metrobús,Pasajeros transportados,09,999,35980510,Cifras Definitivas
+2022,11,Cablebús,Pasajeros transportados,09,999,3496647,Cifras Definitivas
+2022,12,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,12207366,Cifras Definitivas
+2022,12,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,89981293,Cifras Definitivas
+2022,12,Tren Ligero,Pasajeros transportados,09,999,1972427,Cifras Definitivas
+2022,12,Trolebús,Pasajeros transportados,09,999,7102613,Cifras Definitivas
+2022,12,Metrobús,Pasajeros transportados,09,999,33789832,Cifras Definitivas
+2022,12,Cablebús,Pasajeros transportados,09,999,3517199,Cifras Definitivas
+2023,01,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,11284184,Cifras Preliminares
+2023,01,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,87266174,Cifras Preliminares
+2023,01,Tren Ligero,Pasajeros transportados,09,999,1992747,Cifras Preliminares
+2023,01,Trolebús,Pasajeros transportados,09,999,7085219,Cifras Preliminares
+2023,01,Metrobús,Pasajeros transportados,09,999,33444240,Cifras Preliminares
+2023,01,Cablebús,Pasajeros transportados,09,999,3352979,Cifras Preliminares
+2023,02,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,11847870,Cifras Preliminares
+2023,02,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,86696037,Cifras Preliminares
+2023,02,Tren Ligero,Pasajeros transportados,09,999,2096692,Cifras Preliminares
+2023,02,Trolebús,Pasajeros transportados,09,999,6893464,Cifras Preliminares
+2023,02,Metrobús,Pasajeros transportados,09,999,32300482,Cifras Preliminares
+2023,02,Cablebús,Pasajeros transportados,09,999,3319026,Cifras Preliminares
+2023,03,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,12487693,Cifras Preliminares
+2023,03,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,99399033,Cifras Preliminares
+2023,03,Tren Ligero,Pasajeros transportados,09,999,2355858,Cifras Preliminares
+2023,03,Trolebús,Pasajeros transportados,09,999,7568147,Cifras Preliminares
+2023,03,Metrobús,Pasajeros transportados,09,999,37793574,Cifras Preliminares
+2023,03,Cablebús,Pasajeros transportados,09,999,3718149,Cifras Preliminares
+2023,04,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,9546408,Cifras Preliminares
+2023,04,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,86639757,Cifras Preliminares
+2023,04,Tren Ligero,Pasajeros transportados,09,999,1925389,Cifras Preliminares
+2023,04,Trolebús,Pasajeros transportados,09,999,6875071,Cifras Preliminares
+2023,04,Metrobús,Pasajeros transportados,09,999,31812434,Cifras Preliminares
+2023,04,Cablebús,Pasajeros transportados,09,999,3306959,Cifras Preliminares
+2023,05,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,11192316,Cifras Preliminares
+2023,05,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,96485575,Cifras Preliminares
+2023,05,Tren Ligero,Pasajeros transportados,09,999,2198657,Cifras Preliminares
+2023,05,Trolebús,Pasajeros transportados,09,999,7700715,Cifras Preliminares
+2023,05,Metrobús,Pasajeros transportados,09,999,35355606,Cifras Preliminares
+2023,05,Cablebús,Pasajeros transportados,09,999,3770923,Cifras Preliminares
+2023,06,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,11385898,Cifras Preliminares
+2023,06,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,92973425,Cifras Preliminares
+2023,06,Tren Ligero,Pasajeros transportados,09,999,2041023,Cifras Preliminares
+2023,06,Trolebús,Pasajeros transportados,09,999,7588501,Cifras Preliminares
+2023,06,Metrobús,Pasajeros transportados,09,999,36478927,Cifras Preliminares
+2023,06,Cablebús,Pasajeros transportados,09,999,3423308,Cifras Preliminares
+2023,07,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,10238123,Cifras Preliminares
+2023,07,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,90692404,Cifras Preliminares
+2023,07,Tren Ligero,Pasajeros transportados,09,999,1855673,Cifras Preliminares
+2023,07,Trolebús,Pasajeros transportados,09,999,7264101,Cifras Preliminares
+2023,07,Metrobús,Pasajeros transportados,09,999,34605259,Cifras Preliminares
+2023,07,Cablebús,Pasajeros transportados,09,999,3045166,Cifras Preliminares
+2023,08,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,10904569,Cifras Preliminares
+2023,08,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,97667492,Cifras Preliminares
+2023,08,Tren Ligero,Pasajeros transportados,09,999,2034692,Cifras Preliminares
+2023,08,Trolebús,Pasajeros transportados,09,999,7457933,Cifras Preliminares
+2023,08,Metrobús,Pasajeros transportados,09,999,37287302,Cifras Preliminares
+2023,08,Cablebús,Pasajeros transportados,09,999,2477950,Cifras Preliminares
+2023,09,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,10595493,Cifras Preliminares
+2023,09,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,95458911,Cifras Preliminares
+2023,09,Tren Ligero,Pasajeros transportados,09,999,2245207,Cifras Preliminares
+2023,09,Trolebús,Pasajeros transportados,09,999,8120459,Cifras Preliminares
+2023,09,Metrobús,Pasajeros transportados,09,999,37797281,Cifras Preliminares
+2023,09,Cablebús,Pasajeros transportados,09,999,3623400,Cifras Preliminares
+2023,10,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,12032134,Cifras Preliminares
+2023,10,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,97568900,Cifras Preliminares
+2023,10,Tren Ligero,Pasajeros transportados,09,999,2342399,Cifras Preliminares
+2023,10,Trolebús,Pasajeros transportados,09,999,8297548,Cifras Preliminares
+2023,10,Metrobús,Pasajeros transportados,09,999,39706275,Cifras Preliminares
+2023,10,Cablebús,Pasajeros transportados,09,999,3781943,Cifras Preliminares
+2023,11,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,7817657,Cifras Preliminares
+2023,11,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,93718684,Cifras Preliminares
+2023,11,Tren Ligero,Pasajeros transportados,09,999,2151696,Cifras Preliminares
+2023,11,Trolebús,Pasajeros transportados,09,999,7639747,Cifras Preliminares
+2023,11,Metrobús,Pasajeros transportados,09,999,36814318,Cifras Preliminares
+2023,11,Cablebús,Pasajeros transportados,09,999,3897893,Cifras Preliminares
+2023,12,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,8829352,Cifras Preliminares
+2023,12,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,90620349,Cifras Preliminares
+2023,12,Tren Ligero,Pasajeros transportados,09,999,1901642,Cifras Preliminares
+2023,12,Trolebús,Pasajeros transportados,09,999,7169380,Cifras Preliminares
+2023,12,Metrobús,Pasajeros transportados,09,999,35594854,Cifras Preliminares
+2023,12,Cablebús,Pasajeros transportados,09,999,3947283,Cifras Preliminares
+2024,01,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,8050150,Cifras Preliminares
+2024,01,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,88383838,Cifras Preliminares
+2024,01,Tren Ligero,Pasajeros transportados,09,999,1884346,Cifras Preliminares
+2024,01,Trolebús,Pasajeros transportados,09,999,7595621,Cifras Preliminares
+2024,01,Metrobús,Pasajeros transportados,09,999,37493312,Cifras Preliminares
+2024,01,Cablebús,Pasajeros transportados,09,999,3572270,Cifras Preliminares
+2024,02,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,9222603,Cifras Preliminares
+2024,02,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,92368691,Cifras Preliminares
+2024,02,Tren Ligero,Pasajeros transportados,09,999,2046838,Cifras Preliminares
+2024,02,Trolebús,Pasajeros transportados,09,999,7585634,Cifras Preliminares
+2024,02,Metrobús,Pasajeros transportados,09,999,37217662,Cifras Preliminares
+2024,02,Cablebús,Pasajeros transportados,09,999,3538608,Cifras Preliminares
+2024,03,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,8980141,Cifras Preliminares
+2024,03,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,90667167,Cifras Preliminares
+2024,03,Tren Ligero,Pasajeros transportados,09,999,2112036,Cifras Preliminares
+2024,03,Trolebús,Pasajeros transportados,09,999,7404571,Cifras Preliminares
+2024,03,Metrobús,Pasajeros transportados,09,999,36811918,Cifras Preliminares
+2024,03,Cablebús,Pasajeros transportados,09,999,3589935,Cifras Preliminares
+2024,04,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,9847455,Cifras Preliminares
+2024,04,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,96878736,Cifras Preliminares
+2024,04,Tren Ligero,Pasajeros transportados,09,999,2242751,Cifras Preliminares
+2024,04,Trolebús,Pasajeros transportados,09,999,7743527,Cifras Preliminares
+2024,04,Metrobús,Pasajeros transportados,09,999,38165278,Cifras Preliminares
+2024,04,Cablebús,Pasajeros transportados,09,999,3657220,Cifras Preliminares
+2024,05,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,7231459,Cifras Preliminares
+2024,05,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,101016462,Cifras Preliminares
+2024,05,Tren Ligero,Pasajeros transportados,09,999,2316167,Cifras Preliminares
+2024,05,Trolebús,Pasajeros transportados,09,999,7957283,Cifras Preliminares
+2024,05,Metrobús,Pasajeros transportados,09,999,39087287,Cifras Preliminares
+2024,05,Cablebús,Pasajeros transportados,09,999,3744966,Cifras Preliminares
+2024,06,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,8819087,Cifras Preliminares
+2024,06,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,82302487,Cifras Preliminares
+2024,06,Tren Ligero,Pasajeros transportados,09,999,2212350,Cifras Preliminares
+2024,06,Trolebús,Pasajeros transportados,09,999,7975275,Cifras Preliminares
+2024,06,Metrobús,Pasajeros transportados,09,999,36241363,Cifras Preliminares
+2024,06,Cablebús,Pasajeros transportados,09,999,3703713,Cifras Preliminares
+2024,07,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,7765465,Cifras Preliminares
+2024,07,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,95493323,Cifras Preliminares
+2024,07,Tren Ligero,Pasajeros transportados,09,999,2297978,Cifras Preliminares
+2024,07,Trolebús,Pasajeros transportados,09,999,8595318,Cifras Preliminares
+2024,07,Metrobús,Pasajeros transportados,09,999,37626799,Cifras Preliminares
+2024,07,Cablebús,Pasajeros transportados,09,999,2638751,Cifras Preliminares
+2024,08,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,6940135,Cifras Preliminares
+2024,08,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,100871754,Cifras Preliminares
+2024,08,Tren Ligero,Pasajeros transportados,09,999,2618806,Cifras Preliminares
+2024,08,Trolebús,Pasajeros transportados,09,999,9155317,Cifras Preliminares
+2024,08,Metrobús,Pasajeros transportados,09,999,39512759,Cifras Preliminares
+2024,08,Cablebús,Pasajeros transportados,09,999,3158681,Cifras Preliminares
+2024,09,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,6470902,Cifras Preliminares
+2024,09,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,99794983,Cifras Preliminares
+2024,09,Tren Ligero,Pasajeros transportados,09,999,2863528,Cifras Preliminares
+2024,09,Trolebús,Pasajeros transportados,09,999,8716921,Cifras Preliminares
+2024,09,Metrobús,Pasajeros transportados,09,999,37801618,Cifras Preliminares
+2024,09,Cablebús,Pasajeros transportados,09,999,3622141,Cifras Preliminares
+2024,10,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,5438323,Cifras Preliminares
+2024,10,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,109754842,Cifras Preliminares
+2024,10,Tren Ligero,Pasajeros transportados,09,999,3217875,Cifras Preliminares
+2024,10,Trolebús,Pasajeros transportados,09,999,9215398,Cifras Preliminares
+2024,10,Metrobús,Pasajeros transportados,09,999,40981468,Cifras Preliminares
+2024,10,Cablebús,Pasajeros transportados,09,999,4147289,Cifras Preliminares
+2024,11,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,5563377,Cifras Preliminares
+2024,11,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,103368953,Cifras Preliminares
+2024,11,Tren Ligero,Pasajeros transportados,09,999,3044618,Cifras Preliminares
+2024,11,Trolebús,Pasajeros transportados,09,999,8831301,Cifras Preliminares
+2024,11,Metrobús,Pasajeros transportados,09,999,39151678,Cifras Preliminares
+2024,11,Cablebús,Pasajeros transportados,09,999,3812440,Cifras Preliminares
+2024,12,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,6237231,Cifras Preliminares
+2024,12,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,99002046,Cifras Preliminares
+2024,12,Tren Ligero,Pasajeros transportados,09,999,2687218,Cifras Preliminares
+2024,12,Trolebús,Pasajeros transportados,09,999,8069534,Cifras Preliminares
+2024,12,Metrobús,Pasajeros transportados,09,999,35696119,Cifras Preliminares
+2024,12,Cablebús,Pasajeros transportados,09,999,3657797,Cifras Preliminares
+2025,01,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,177730,Cifras Preliminares
+2025,01,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,96554069,Cifras Preliminares
+2025,01,Tren Ligero,Pasajeros transportados,09,999,2704756,Cifras Preliminares
+2025,01,Trolebús,Pasajeros transportados,09,999,8234158,Cifras Preliminares
+2025,01,Metrobús,Pasajeros transportados,09,999,36890091,Cifras Preliminares
+2025,01,Cablebús,Pasajeros transportados,09,999,3507282,Cifras Preliminares
+2025,02,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,5976225,Cifras Preliminares
+2025,02,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,94273723,Cifras Preliminares
+2025,02,Tren Ligero,Pasajeros transportados,09,999,2857730,Cifras Preliminares
+2025,02,Trolebús,Pasajeros transportados,09,999,7853265,Cifras Preliminares
+2025,02,Metrobús,Pasajeros transportados,09,999,35730640,Cifras Preliminares
+2025,02,Cablebús,Pasajeros transportados,09,999,3420056,Cifras Preliminares
+2025,03,Red de Transporte de Pasajeros,Pasajeros transportados,09,999,6032678,Cifras Preliminares
+2025,03,Sistema de Transporte Colectivo Metro,Pasajeros transportados,09,999,104863384,Cifras Preliminares
+2025,03,Tren Ligero,Pasajeros transportados,09,999,3201017,Cifras Preliminares
+2025,03,Trolebús,Pasajeros transportados,09,999,8717321,Cifras Preliminares
+2025,03,Metrobús,Pasajeros transportados,09,999,38803574,Cifras Preliminares
+2025,03,Cablebús,Pasajeros transportados,09,999,3794778,Cifras Preliminares

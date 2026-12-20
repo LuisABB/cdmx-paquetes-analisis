@@ -1,0 +1,11 @@
+periodo,pob_mitad_anio_inicio,pob_mitad_anio_fin,cambio_anual,dias,cambio_promedio_diario,nota,anio_inicio,anio_fin
+1 jul 2020 - 1 jul 2021,9332593,9272649,-59944,365,-164.2,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2020,2021
+1 jul 2021 - 1 jul 2022,9272649,9237644,-35005,365,-95.9,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2021,2022
+1 jul 2022 - 1 jul 2023,9237644,9221637,-16007,365,-43.9,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2022,2023
+1 jul 2023 - 1 jul 2024,9221637,9204018,-17619,366,-48.1,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2023,2024
+1 jul 2024 - 1 jul 2025,9204018,9183658,-20360,365,-55.8,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2024,2025
+1 jul 2025 - 1 jul 2026,9183658,9159966,-23692,365,-64.9,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2025,2026
+1 jul 2026 - 1 jul 2027,9159966,9132734,-27232,365,-74.6,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2026,2027
+1 jul 2027 - 1 jul 2028,9132734,9102136,-30598,366,-83.6,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2027,2028
+1 jul 2028 - 1 jul 2029,9102136,9068610,-33526,365,-91.9,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2028,2029
+1 jul 2029 - 1 jul 2030,9068610,9032705,-35905,365,-98.4,Derivado: diferencia entre poblaciones CONAPO a mitad de año consecutivas dividida entre los días del intervalo. CONAPO no publica conteos diarios.,2029,2030
