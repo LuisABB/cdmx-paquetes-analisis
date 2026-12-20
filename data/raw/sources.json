@@ -1,0 +1,306 @@
+{
+  "generado": "2026-12-19 (hora CDMX)",
+  "fuentes": [
+    {
+      "id": "denue_2026_11",
+      "tema": "Negocios / comercio",
+      "fuente": "INEGI – Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2026, Ciudad de México",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_09_csv.zip",
+      "portal": "https://www.inegi.org.mx/app/mapa/denue/default.aspx",
+      "fecha_dato": "DENUE 11_2026; metadatos modificados 2026-11-25; archivo dentro del zip fechado 2026-11-20",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/denue/denue_09_csv.zip",
+        "raw/denue/conjunto_de_datos/denue_inegi_09_.csv",
+        "raw/denue/diccionario_de_datos/denue_diccionario_de_datos.csv",
+        "raw/denue/metadatos/metadatos_denue.txt"
+      ],
+      "nivel": "Establecimiento (con alcaldía CVE_MUN, asentamiento, código postal, AGEB, coordenadas)",
+      "registros": 463740,
+      "codificacion": "latin1",
+      "esquema": "ID, CLEE, NOM_ESTAB, RAZ_SOCIAL, CODIGO_ACT (SCIAN 2018), NOMBRE_ACT, PER_OCU (rango), tipo/nombre de vialidad, entre calles, NUMERO_EXT/INT, TIPO_ASENT, NOMB_ASENT, TIPOCENCOM, NOM_CENCOM, NUM_LOCAL, COD_POSTAL, CVEGEO, CVE_ENT, ENTIDAD, CVE_MUN, MUNICIPIO, CVE_LOC, LOCALIDAD, CVE_AGEB, CVE_MZA, TELEFONO, CORREOELEC, WWW, TIPOUNIECO (Fijo/Semifijo), LATITUD, LONGITUD, FECHA_ALTA",
+      "notas": "Claves de alcaldía: 002 Azcapotzalco, 003 Coyoacán, 004 Cuajimalpa, 005 GAM, 006 Iztacalco, 007 Iztapalapa, 008 Magdalena Contreras, 009 Milpa Alta, 010 Álvaro Obregón, 011 Tláhuac, 012 Tlalpan, 013 Xochimilco, 014 Benito Juárez, 015 Cuauhtémoc, 016 Miguel Hidalgo, 017 Venustiano Carranza. Comercio = SCIAN 43 (mayoreo) y 46 (menudeo). Mensajería y paquetería = 492. DENUE no identifica tiendas 100% en línea; el campo WWW (sitio web registrado) es solo un indicador aproximado.",
+      "sha256": {
+        "raw/denue/denue_09_csv.zip": "91a83d544606f75ae7e2922ca103d8cc5dba20cf8238ec128fd86da8d1fbe07d",
+        "raw/denue/conjunto_de_datos/denue_inegi_09_.csv": "c8ce35d0bcacfbf3bea99be945d7f8f4f27b76bfab1f2e28a1695e351b4a8cdb",
+        "raw/denue/diccionario_de_datos/denue_diccionario_de_datos.csv": "69a6991d47f975df7625be7840c3eda54cc7a517e33e15ca58c85c76dcb584f1",
+        "raw/denue/metadatos/metadatos_denue.txt": "4d68e40e73751700c06a3455e38278443fea29636f49b09ebf184e93379b99ab"
+      }
+    },
+    {
+      "id": "ce2024_cdmx",
+      "tema": "Negocios / comercio / uso de internet",
+      "fuente": "INEGI – Censos Económicos 2024, Resultados definitivos, Ciudad de México (Comunicado 88/25, 24 jul 2025, cifras corregidas)",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/ce/CE_2024_Def_CdMx.pdf",
+      "portal": "https://www.inegi.org.mx/programas/ce/2024/",
+      "fecha_dato": "Levantamiento 2024; variables económicas 2023",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/censos_economicos_2024/CE_2024_Def_CdMx.pdf",
+        "raw/censos_economicos_2024/nota_cifras_c.pdf",
+        "raw/censos_economicos_2024/datos_abiertosce2024.pdf"
+      ],
+      "nivel": "CDMX (estatal)",
+      "esquema": "PDF",
+      "notas": "456,102 establecimientos (2024); 130,964 unidades usaron internet; 45.6% de las que usaron herramientas digitales usaron tiendas en línea. El boletín no desglosa por alcaldía. Los tabulados por alcaldía están en el Conjunto de Datos Abiertos / SAIC (consulta en línea): https://www.inegi.org.mx/app/saic/ ; no se encontró un zip directo descargable en esta sesión.",
+      "sha256": {
+        "raw/censos_economicos_2024/CE_2024_Def_CdMx.pdf": "6f9d87e28ed4b30805ec070ac7929cca8eefa41be7350758decdb66f00244425",
+        "raw/censos_economicos_2024/nota_cifras_c.pdf": "5e808f9e811850dcb39dd8c114c4dc61d4d58b2ed7a40d799402682be028841a",
+        "raw/censos_economicos_2024/datos_abiertosce2024.pdf": "6cdb3a75343e5b7acff20abf1759f807ba957409732909d3ddce15cb13177b4c"
+      }
+    },
+    {
+      "id": "censo2020_iter",
+      "tema": "Población",
+      "fuente": "INEGI – Censo de Población y Vivienda 2020, Principales resultados por localidad (ITER), Ciudad de México",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_09_cpv2020_csv.zip",
+      "portal": "https://www.inegi.org.mx/programas/ccpv/2020/",
+      "fecha_dato": "Marzo 2020 (fuera de 2023–2026; último censo disponible)",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/poblacion/iter_09_cpv2020_csv.zip",
+        "raw/poblacion/iter_09/iter_09_cpv2020/conjunto_de_datos/conjunto_de_datos_iter_09CSV20.csv",
+        "raw/poblacion/cpv2020_b_cdmx_01_poblacion.xlsx",
+        "raw/poblacion/INEGI_ResultCenso2020_CdMx.pdf"
+      ],
+      "nivel": "Entidad, alcaldía (LOC=0000) y localidad",
+      "codificacion": "utf-8-sig",
+      "esquema": "ENTIDAD, NOM_ENT, MUN, NOM_MUN, LOC, NOM_LOC, LONGITUD, LATITUD, ALTITUD, POBTOT, POBFEM, POBMAS, grupos de edad, ... (286 columnas)",
+      "notas": "Totales por alcaldía: filas con LOC='0000' y MUN!='000'.",
+      "sha256": {
+        "raw/poblacion/iter_09_cpv2020_csv.zip": "45b70f15f12564eeb5593ebb1b4ad0968d75896cef2d5888098bc0ff4259af27",
+        "raw/poblacion/iter_09/iter_09_cpv2020/conjunto_de_datos/conjunto_de_datos_iter_09CSV20.csv": "17c3bee0690a6be711c9a8ad24431657245bfc67c6c7eaab522c10725ef99d52",
+        "raw/poblacion/cpv2020_b_cdmx_01_poblacion.xlsx": "941a8d617e081269f35e17899f4d56b91f69a53d9f33a5f52ea656db6930c03c",
+        "raw/poblacion/INEGI_ResultCenso2020_CdMx.pdf": "568804d4f49ba33578152918176dd772ddab01c0e88cf9164002db4007fc0346"
+      }
+    },
+    {
+      "id": "censo2010_iter",
+      "tema": "Población (histórico)",
+      "fuente": "INEGI – Censo de Población y Vivienda 2010, ITER, Distrito Federal",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/iter_09_2010_csv.zip",
+      "portal": "https://www.inegi.org.mx/programas/ccpv/2010/",
+      "fecha_dato": "2010",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/poblacion/iter_09_2010_csv.zip",
+        "raw/poblacion/iter_09_2010/iter_09_cpv2010/conjunto_de_datos/iter_09_cpv2010.csv"
+      ],
+      "nivel": "Entidad, alcaldía (loc=0000) y localidad",
+      "codificacion": "latin1",
+      "esquema": "entidad, nom_ent, mun, nom_mun, loc, nom_loc, ..., pobtot, pobmas, pobfem, ... (200 columnas, encabezados en minúsculas)",
+      "sha256": {
+        "raw/poblacion/iter_09_2010_csv.zip": "d728993039001a91b2085d55de02d00735a414a4eaa8198f04503302c08be211",
+        "raw/poblacion/iter_09_2010/iter_09_cpv2010/conjunto_de_datos/iter_09_cpv2010.csv": "8b01f9bf1b3872e1b4739ab2f2dd784b55b3b6330cd7696fbb63bdff7eabdb2d"
+      }
+    },
+    {
+      "id": "mg2020",
+      "tema": "Superficie / densidad",
+      "fuente": "INEGI – Marco Geoestadístico 2020 integrado (capa municipal 00mun)",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/mg_2020_integrado.zip",
+      "portal": "https://www.inegi.org.mx/temas/mg/",
+      "fecha_dato": "2020",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/poblacion/marco_geoestadistico_2020/marco_geoestadistico_2020_integrado.zip",
+        "raw/poblacion/marco_geoestadistico_2020/conjunto_de_datos/00mun.shp",
+        "raw/poblacion/marco_geoestadistico_2020/cdmx_alcaldias_mg2020.gpkg"
+      ],
+      "nivel": "Municipio/alcaldía (polígonos)",
+      "esquema": "CVEGEO, CVE_ENT, CVE_MUN, NOMGEO, geometry; proyección MEXICO_ITRF_2008_LCC (metros)",
+      "notas": "cdmx_alcaldias_mg2020.gpkg es un subconjunto derivado (CVE_ENT='09'). Área calculada con geopandas desde los polígonos.",
+      "sha256": {
+        "raw/poblacion/marco_geoestadistico_2020/marco_geoestadistico_2020_integrado.zip": "98ccee5e796da1e00a3c6fa3d7d821d16b8cc407a16d782f9ce0d072b9dfcac7",
+        "raw/poblacion/marco_geoestadistico_2020/conjunto_de_datos/00mun.shp": "0395cd84f6e87eeb669833802e9f320bd248a4c2b2ed7b0581a2fa8cb583787a",
+        "raw/poblacion/marco_geoestadistico_2020/cdmx_alcaldias_mg2020.gpkg": "914964de7a81ce363b2126753bd2ec1f993b7467da7d735292f530fa4e6f20a6"
+      }
+    },
+    {
+      "id": "conapo_estatal",
+      "tema": "Población (evolución y proyecciones)",
+      "fuente": "CONAPO – Conciliación demográfica 1950–2019 y Proyecciones de la población de México y entidades federativas 2020–2070",
+      "url_descarga": "https://conapo.segob.gob.mx/work/models/CONAPO/pry23/DB/ConDem50a19_ProyPob20a70.zip",
+      "portal": "https://www.gob.mx/conapo/documentos/bases-de-datos-de-la-conciliacion-demografica-1950-a-2019-y-proyecciones-de-la-poblacion-de-mexico-2020-a-2070",
+      "fecha_dato": "Publicado 2023 (archivos jul–ago 2023)",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/poblacion/conapo_conciliacion_1950_2019_proyecciones_2020_2070.zip",
+        "raw/poblacion/conapo_estatal/ConDem50a19_ProyPob20a70/",
+        "raw/poblacion/conapo_proyecciones_cdmx_entidad_mitad_anio_por_edad_sexo.csv",
+        "raw/poblacion/conapo_indicadores_demograficos_cdmx_entidad_2010_2030.csv"
+      ],
+      "nivel": "Nacional y entidad federativa (CDMX = CVE_GEO 9). No trae alcaldías.",
+      "esquema": "Población: RENGLON, AÑO, ENTIDAD, CVE_GEO, EDAD, SEXO, POBLACION. Indicadores: AÑO, POB_MIT_AÑO, NAC, DEF, CRE_NAT, CRE_SOC, CRE_TOT, MIG_NET_EST, MIG_NET_INT, T_CRE_NAT, T_CRE_SOC, T_CRE_TOT, ...",
+      "sha256": {
+        "raw/poblacion/conapo_conciliacion_1950_2019_proyecciones_2020_2070.zip": "ddcf182a05888672806f43113cf9405f17ef4cb410e8f5e4017067d160b1c19b",
+        "raw/poblacion/conapo_proyecciones_cdmx_entidad_mitad_anio_por_edad_sexo.csv": "6ac1ad7d7155473d7c91c152b19489bc3b28eff96bd12593d8bed6b85f4278da",
+        "raw/poblacion/conapo_indicadores_demograficos_cdmx_entidad_2010_2030.csv": "283d264d8f3a83d9107247ae719c2ef0ed780a15766b210e01e29f58886c8450"
+      }
+    },
+    {
+      "id": "conapo_municipal",
+      "tema": "Población por alcaldía (proyecciones)",
+      "fuente": "CONAPO – Reconstrucción y proyecciones de la población de los municipios de México 1990–2040 (9 may 2024)",
+      "url_descarga": "https://repodatos.atdt.gob.mx/api_update/conapo/proyecciones-de-poblacion/pobproy_quinq1.csv",
+      "portal": "https://www.datos.gob.mx/dataset/proyecciones-de-poblacion",
+      "fecha_dato": "1990–2040",
+      "descargado": null,
+      "estado_http": "403 (Access Denied desde este servidor) para el CSV municipal; portal 200",
+      "archivos": [
+        "raw/poblacion/CONAPO_resultados_proyecciones_municipios_1990_2040.pdf"
+      ],
+      "nivel": "Municipio/alcaldía",
+      "esquema": "No descargado",
+      "notas": "NO DESCARGADO: el repositorio de datos.gob.mx respondió 403 a este servidor. El PDF de resultados es sobre todo gráficas y no trae tablas por alcaldía. Descargar manualmente desde https://www.datos.gob.mx/dataset/proyecciones-de-poblacion ('Población a mitad de año por municipio y grupos quinquenales de edad (1990-2040)').",
+      "sha256": {
+        "raw/poblacion/CONAPO_resultados_proyecciones_municipios_1990_2040.pdf": "a070a4b099bc20cec964bb732254ad111074c78a56435a9f011a91640024146c"
+      }
+    },
+    {
+      "id": "endutih",
+      "tema": "Comercio electrónico (personas/hogares)",
+      "fuente": "INEGI – ENDUTIH 2024 y 2025 (comunicados)",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ENDUTIH/ENDUTIH_25.pdf",
+      "portal": "https://www.inegi.org.mx/programas/endutih/2025/",
+      "fecha_dato": "2024 (publicado 6 may 2025) y 2025 (publicado 16 jun 2026)",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/endutih/ENDUTIH_24.pdf",
+        "raw/endutih/ENDUTIH_25.pdf",
+        "raw/endutih/NTENDUTIH25.pdf"
+      ],
+      "nivel": "Nacional y entidad",
+      "esquema": "PDF",
+      "notas": "Hogares con internet CDMX: 84.4% (2024), 90.5% (2025). Compras en línea: 35.8% de usuarios de internet (nacional, 2024). Sin desglose por alcaldía.",
+      "sha256": {
+        "raw/endutih/ENDUTIH_24.pdf": "e0c61aa10113b1ba15b261633615b9ba2661316729c8a36e237546a723966f81",
+        "raw/endutih/ENDUTIH_25.pdf": "058031f40e3227ea1b6058de4162bef8428eaf76d455290f1fc8885ccb1446da",
+        "raw/endutih/NTENDUTIH25.pdf": "7acf265bff3fc0ea94bcded303e0885f6f264d845051f078140a301b93dc4f47"
+      }
+    },
+    {
+      "id": "etup",
+      "tema": "Afluencia de transporte",
+      "fuente": "INEGI – Estadística de Transporte Urbano de Pasajeros (ETUP), datos abiertos mensuales 1986–2025",
+      "url_descarga": "https://www.inegi.org.mx/contenidos/programas/transporteurbano/datosabiertos/etup_mensual_csv.zip",
+      "portal": "https://www.inegi.org.mx/programas/transporteurbano/",
+      "fecha_dato": "Archivo de mayo 2025; serie hasta marzo 2025",
+      "descargado": "2026-12-19",
+      "estado_http": "200",
+      "archivos": [
+        "raw/afluencia/etup_mensual_csv.zip",
+        "raw/afluencia/etup/conjunto_de_datos/etup_mensual_tr_cifra_1986_2025.csv",
+        "raw/afluencia/inegi_etup_cdmx_pasajeros_transportados_mensual_2022_2025.csv",
+        "raw/afluencia/INEGI_ETUP_boletin_2026_06.pdf"
+      ],
+      "nivel": "Sistema de transporte (Metro, Metrobús, Cablebús, Trolebús, Tren Ligero, RTP). No trae estaciones.",
+      "codificacion": "utf-8",
+      "esquema": "ANIO, ID_MES, TRANSPORTE, VARIABLE, ID_ENTIDAD, ID_MUNICIPIO, VALOR, ESTATUS (los valores traen espacios al inicio)",
+      "sha256": {
+        "raw/afluencia/etup_mensual_csv.zip": "e8a533ee3eaa9ff6bec6ec7ff4b7bdfe39b8c7367d9afd4d189ac042a36f621f",
+        "raw/afluencia/etup/conjunto_de_datos/etup_mensual_tr_cifra_1986_2025.csv": "c78513627d9faff52e1a613b67c89fa5601e383862525d611b8d8a5d34308ba7",
+        "raw/afluencia/inegi_etup_cdmx_pasajeros_transportados_mensual_2022_2025.csv": "236735be4d3d9c0a15e46be0086c2baec08b3cffcec68f13804d47746fd93552",
+        "raw/afluencia/INEGI_ETUP_boletin_2026_06.pdf": "cc287a5e41b98d12d832c77bfa406900191077957b90c994a19587159e6188b8"
+      }
+    },
+    {
+      "id": "datos_abiertos_cdmx_metro",
+      "tema": "Afluencia por estación",
+      "fuente": "Portal de Datos Abiertos CDMX (SEMOVI) – Afluencia diaria del Metro CDMX",
+      "url_descarga": "https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx",
+      "portal": "https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx",
+      "fecha_dato": "Desde enero 2010; actualización mensual (última vista en copia archivada: 12 sep 2025)",
+      "descargado": null,
+      "estado_http": "403 desde este servidor",
+      "archivos": [
+        "raw/afluencia/datos_abiertos_cdmx_portal/archivo_20251008_dataset_afluencia_diaria_metro.html"
+      ],
+      "nivel": "Día × línea × estación (simple); desglosada por medio de acceso",
+      "esquema": "Columnas vistas en el portal: fecha, linea, estacion, afluencia, tipo_pago (no verificado contra el CSV)",
+      "notas": "NO DESCARGADO: datos.cdmx.gob.mx responde 403 a este servidor. Copia archivada del portal: https://web.archive.org/web/20251008090344/https://www.datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx . Archivos listados ahí: afluenciastc_simple_08_2025.csv y afluenciastc_desglosado_08_2025.csv (el CSV no está archivado).",
+      "sha256": {
+        "raw/afluencia/datos_abiertos_cdmx_portal/archivo_20251008_dataset_afluencia_diaria_metro.html": "094943fde6728e6fcf0723f4ec169e7e52a903875dc72873c139cc931030131d"
+      }
+    },
+    {
+      "id": "datos_abiertos_cdmx_metrobus",
+      "tema": "Afluencia por línea",
+      "fuente": "Portal de Datos Abiertos CDMX (SEMOVI) – Afluencia diaria de Metrobús CDMX",
+      "url_descarga": "https://datos.cdmx.gob.mx/dataset/afluencia-diaria-de-metrobus-cdmx",
+      "portal": "https://datos.cdmx.gob.mx/dataset/afluencia-diaria-de-metrobus-cdmx",
+      "fecha_dato": "Desde julio 2005; actualización mensual (última vista en copia archivada: 14 nov 2025)",
+      "descargado": null,
+      "estado_http": "403 desde este servidor",
+      "archivos": [
+        "raw/afluencia/datos_abiertos_cdmx_portal/archivo_20251208_dataset_afluencia_diaria_metrobus.html"
+      ],
+      "nivel": "Día × línea (la base desglosada trae afluencia_total)",
+      "esquema": "No verificado contra el CSV",
+      "notas": "NO DESCARGADO (403). Copia archivada: https://web.archive.org/web/20251208125141/https://www.datos.cdmx.gob.mx/dataset/afluencia-diaria-de-metrobus-cdmx . Archivos: afluenciamb_simple_10_2025.csv y afluenciamb_desglosado_10_2025.csv.",
+      "sha256": {
+        "raw/afluencia/datos_abiertos_cdmx_portal/archivo_20251208_dataset_afluencia_diaria_metrobus.html": "247458253fa6e8580cdfc2976864a2b9ec6d067697dc86605227fd0127d8b0df"
+      }
+    },
+    {
+      "id": "amvo",
+      "tema": "Comercio electrónico",
+      "fuente": "AMVO – Estudio de Venta Online 2026",
+      "url_descarga": "https://amvo.org.mx/descarga-evo-2026",
+      "portal": "https://amvo.org.mx/estudios",
+      "fecha_dato": "2026",
+      "descargado": null,
+      "estado_http": "200 (página con formulario)",
+      "archivos": [],
+      "nivel": "Nacional",
+      "esquema": "PDF",
+      "notas": "NO DESCARGADO: la descarga pide llenar un formulario con datos de contacto; no lo envié. Es nacional y no trae desglose por alcaldía.",
+      "sha256": {}
+    }
+  ],
+  "derivados": [
+    {
+      "archivo": "derived/denue_2026_11_resumen_por_alcaldia.csv",
+      "origen": "denue_2026_11",
+      "metodo": "Conteo de registros por CVE_MUN; comercio SCIAN 43/46; mensajería 492; servicios postales 491110; WWW no vacío",
+      "sha256": "72e118eec75c060bfe2a293583c6e4342eeb30674e34e07272ed048629e29f9c"
+    },
+    {
+      "archivo": "derived/denue_2026_11_resumen_por_asentamiento_cp.csv",
+      "origen": "denue_2026_11",
+      "metodo": "Conteo por alcaldía × tipo de asentamiento × asentamiento × código postal",
+      "sha256": "843d82767615438566028d2e9bd457558d7599a31621bee87fcd66b24e45e422"
+    },
+    {
+      "archivo": "derived/poblacion_densidad_por_alcaldia_censo2010_2020.csv",
+      "origen": "censo2010_iter + censo2020_iter + mg2020",
+      "metodo": "Población LOC=0000; área = polígono MG2020 / 1e6; densidad = pob2020/área; tasa anual = (p2020/p2010)^(1/10)-1",
+      "sha256": "6deb3dbd068fade82f2104cd9dd74239e487a9ef005f538935a5de05b907babe"
+    },
+    {
+      "archivo": "derived/conapo_cdmx_entidad_cambio_anual_y_diario_promedio_2020_2030.csv",
+      "origen": "conapo_estatal",
+      "metodo": "Diferencia entre poblaciones a mitad de año consecutivas; cambio diario promedio = cambio anual / días del intervalo",
+      "sha256": "51f1d2583e99c910f2f58d4e63a7688c53e9a2ee1b5238a92315a8c4bbf1f665"
+    },
+    {
+      "archivo": "derived/inegi_etup_cdmx_pasajeros_anual_por_sistema_2022_2025.csv",
+      "origen": "etup",
+      "metodo": "Suma anual de 'Pasajeros transportados' por sistema, CDMX (ID_ENTIDAD 09)",
+      "sha256": "61109f219e6c0b5343e5be0ae7b60dcb6d47a3cfca94b0651cc37071df840f8a"
+    },
+    {
+      "archivo": "raw/indicadores_nivel_cdmx_publicados.csv",
+      "origen": "boletines CE 2024, ENDUTIH 2024/2025, Censo 2020, ETUP 2026",
+      "metodo": "Transcripción manual de cifras publicadas en los PDF, con fuente",
+      "sha256": "d5666af22efd07b8bad33e3cf356cc3b117bfb75e5af948f705124113b663d96"
+    }
+  ]
+}

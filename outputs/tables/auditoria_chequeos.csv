@@ -1,0 +1,9 @@
+chequeo,ok,detalle
+16 alcaldias DENUE,True,n=16
+16 alcaldias poblacion,True,n=16
+DENUE total 463740,True,suma=463740
+filas asentamiento crudas 11992,True,n=11992
+suma asentamientos = total DENUE,True,"suma_asent=463740, total=463740"
+CP de 5 digitos,True,todos los CP agrupados tienen 5 caracteres
+ETUP 6 sistemas,True,"sistemas=['Cablebús', 'Metro', 'Metrobús', 'RTP', 'Tren Ligero', 'Trolebús']"
+claves alcaldia coinciden DENUE-poblacion,True,interseccion de CVE

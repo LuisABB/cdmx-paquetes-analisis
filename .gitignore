@@ -1,0 +1,28 @@
+# Entornos y caché de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+
+# Descargas opcionales (el usuario las obtiene en su computadora)
+data/extra/*.csv
+data/extra/*.zip
+data/extra/*.json
+!data/extra/.gitkeep
+!data/extra/README.md

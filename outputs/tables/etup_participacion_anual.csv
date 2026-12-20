@@ -1,0 +1,25 @@
+ANIO,TRANSPORTE,meses,pasajeros_transportados,estatus,sistema,participacion_pct,nota
+2022,Cablebús,12,39159788,Cifras Definitivas,Cablebús,2.3472171891793123,Año completo
+2022,Sistema de Transporte Colectivo Metro,12,1030108325,Cifras Definitivas,Metro,61.74415364957311,Año completo
+2022,Metrobús,12,375603622,Cifras Definitivas,Metrobús,22.513484441652466,Año completo
+2022,Red de Transporte de Pasajeros,12,129259671,Cifras Definitivas,RTP,7.747757001106917,Año completo
+2022,Tren Ligero,12,23743067,Cifras Definitivas,Tren Ligero,1.423147004428014,Año completo
+2022,Trolebús,12,70475102,Cifras Definitivas,Trolebús,4.224240714060181,Año completo
+2023,Cablebús,12,41664979,Cifras Preliminares,Cablebús,2.278261369306836,Año completo
+2023,Sistema de Transporte Colectivo Metro,12,1115186741,Cifras Preliminares,Metro,60.97895480958931,Año completo
+2023,Metrobús,12,428990552,Cifras Preliminares,Metrobús,23.457412577100193,Año completo
+2023,Red de Transporte de Pasajeros,12,128161697,Cifras Preliminares,RTP,7.007944088965166,Año completo
+2023,Tren Ligero,12,25141675,Cifras Preliminares,Tren Ligero,1.3747590491325445,Año completo
+2023,Trolebús,12,89660285,Cifras Preliminares,Trolebús,4.902668105905949,Año completo
+2024,Cablebús,12,42843811,Cifras Preliminares,Cablebús,2.281971708077947,Año completo
+2024,Sistema de Transporte Colectivo Metro,12,1159903282,Cifras Preliminares,Metro,61.77943585902656,Año completo
+2024,Metrobús,12,455787261,Cifras Preliminares,Metrobús,24.276403294383382,Año completo
+2024,Red de Transporte de Pasajeros,12,90566328,Cifras Preliminares,RTP,4.82379586168251,Año completo
+2024,Tren Ligero,12,29544511,Cifras Preliminares,Tren Ligero,1.5736167408402977,Año completo
+2024,Trolebús,12,98845700,Cifras Preliminares,Trolebús,5.264776535989301,Año completo
+2025,Cablebús,3,10722116,Cifras Preliminares,Cablebús,2.312832181700826,Año parcial: enero–marzo
+2025,Sistema de Transporte Colectivo Metro,3,295691176,Cifras Preliminares,Metro,63.782565651944346,Año parcial: enero–marzo
+2025,Metrobús,3,111424305,Cifras Preliminares,Metrobús,24.034968324130073,Año parcial: enero–marzo
+2025,Red de Transporte de Pasajeros,3,12186633,Cifras Preliminares,RTP,2.6287383002550317,Año parcial: enero–marzo
+2025,Tren Ligero,3,8763503,Cifras Preliminares,Tren Ligero,1.8903462490828988,Año parcial: enero–marzo
+2025,Trolebús,3,24804744,Cifras Preliminares,Trolebús,5.3505492928868215,Año parcial: enero–marzo

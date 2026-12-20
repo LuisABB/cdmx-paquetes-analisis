@@ -1,0 +1,17 @@
+cve_alcaldia,alcaldia,score_balanceado,rank_balanceado,score_comercio_digital,rank_comercio_digital,score_densidad_poblacion,rank_densidad_poblacion,rango_max,rango_min,amplitud_rank
+007,Iztapalapa,64.4942,1,59.0399,2,73.1067,1,2,1,1
+015,Cuauhtémoc,58.4516,2,74.6153,1,52.8068,5,5,1,4
+014,Benito Juárez,50.111,3,46.9011,3,56.3618,2,3,2,1
+005,Gustavo A. Madero,46.7423,4,42.2053,4,53.6469,4,4,4,0
+006,Iztacalco,43.3096,5,35.6244,7,55.3554,3,7,3,4
+017,Venustiano Carranza,41.874,6,41.0605,6,45.2013,6,6,6,0
+016,Miguel Hidalgo,41.8598,7,41.3398,5,38.896,10,10,5,5
+010,Álvaro Obregón,40.0172,8,33.7996,10,41.0773,8,10,8,2
+002,Azcapotzalco,39.5376,9,34.3171,9,45.193,7,9,7,2
+003,Coyoacán,37.4899,10,34.753,8,40.5998,9,10,8,2
+004,Cuajimalpa de Morelos,35.6688,11,26.1776,11,32.5796,12,12,11,1
+012,Tlalpan,34.4142,12,25.9402,12,32.3987,13,13,12,1
+011,Tláhuac,33.7556,13,23.42,14,34.8318,11,14,11,3
+013,Xochimilco,32.8973,14,24.4506,13,32.0273,14,14,13,1
+009,Milpa Alta,30.0951,15,15.1585,16,30.0,15,16,15,1
+008,La Magdalena Contreras,28.8337,16,22.0743,15,26.6424,16,16,15,1
