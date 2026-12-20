@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generado": "2026-12-20 21:44",
+    "generado": "2026-12-20 22:54",
     "zona_horaria_nota": "Hora local del equipo que ejecutó run_pipeline.py",
     "titulo": "Dashboard de ubicación para un punto de paquetes en CDMX",
     "n_alcaldias": 16,
@@ -49585,12 +49585,21 @@
     "n_lineas_metrobus": 7,
     "n_estaciones_metro": 195,
     "n_estaciones_metrobus": 290,
+    "n_competencia": 1379,
+    "conteos_competencia": {
+      "Mercado Libre": 317,
+      "AMPM": 46,
+      "PuntoPost": 704,
+      "Pickit": 301,
+      "Rapiboy": 11
+    },
     "archivos_tablero": [
       "data/geo/cdmx_alcaldias.geojson",
       "data/geo/cdmx_metro_lineas.geojson",
       "data/geo/cdmx_metrobus_lineas.geojson",
       "data/geo/cdmx_metro_estaciones.geojson",
-      "data/geo/cdmx_metrobus_estaciones.geojson"
+      "data/geo/cdmx_metrobus_estaciones.geojson",
+      "data/geo/cdmx_competencia_5_redes.geojson"
     ],
     "fuentes": [
       {
@@ -49634,9 +49643,16 @@
         "fuente": "SEMOVI – GTFS estático de la Ciudad de México (stops.txt / stop_times), Portal de Datos Abiertos CDMX, versión del 31 de octubre de 2022",
         "url_origen": "https://datos.cdmx.gob.mx/dataset/gtfs",
         "features": 290
+      },
+      {
+        "archivo": "cdmx_competencia_5_redes.geojson",
+        "contenido": "1,379 puntos de competencia directa: Mercado Libre (317), AMPM (46), Rapiboy (11), PuntoPost (704) y Pickit (301)",
+        "fuente": "Fuentes oficiales de cada red consultadas el 2026-12-20: flujo de entrega de Mercado Libre, localizador AMPM, lista oficial de Rapiboy proporcionada por el usuario, red PuntoPost y red Pickit",
+        "url_origen": null,
+        "features": 1379
       }
     ],
-    "nota": "Los polígonos de alcaldías vienen del Marco Geoestadístico 2020. Las coordenadas de colonias son la mediana real de latitud y longitud DENUE 11_2026 por asentamiento y CP. Las líneas y estaciones de Metro y Metrobús salen del GTFS oficial de SEMOVI (octubre 2022): 195 estaciones del Metro y 290 del Metrobús. Si una zona no tiene coordenadas válidas, no se dibuja el punto."
+    "nota": "Los polígonos de alcaldías vienen del Marco Geoestadístico 2020. Las coordenadas de colonias son la mediana real de latitud y longitud DENUE 11_2026 por asentamiento y CP. Las líneas y estaciones de Metro y Metrobús salen del GTFS oficial de SEMOVI (octubre 2022): 195 estaciones del Metro y 290 del Metrobús. La competencia directa incluye Mercado Libre, AMPM, Rapiboy, PuntoPost y Pickit, consultadas el 2026-12-20. Si una zona no tiene coordenadas válidas, no se dibuja el punto."
   },
   "clustering": {
     "k": 5,
@@ -49655,12 +49671,12 @@
       {
         "k": 4,
         "silhouette": 0.361742,
-        "inercia": 39.28617979988823
+        "inercia": 39.28617979988824
       },
       {
         "k": 5,
         "silhouette": 0.37284,
-        "inercia": 22.52408576357695
+        "inercia": 22.524085763576945
       },
       {
         "k": 6,
@@ -56361,6 +56377,13 @@
         "fuente": "SEMOVI – GTFS estático de la Ciudad de México (stops.txt / stop_times), Portal de Datos Abiertos CDMX, versión del 31 de octubre de 2022",
         "url_origen": "https://datos.cdmx.gob.mx/dataset/gtfs",
         "features": 290
+      },
+      {
+        "archivo": "cdmx_competencia_5_redes.geojson",
+        "contenido": "1,379 puntos de competencia directa: Mercado Libre (317), AMPM (46), Rapiboy (11), PuntoPost (704) y Pickit (301)",
+        "fuente": "Fuentes oficiales de cada red consultadas el 2026-12-20: flujo de entrega de Mercado Libre, localizador AMPM, lista oficial de Rapiboy proporcionada por el usuario, red PuntoPost y red Pickit",
+        "url_origen": null,
+        "features": 1379
       }
     ]
   },

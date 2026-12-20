@@ -171,6 +171,7 @@ Puntos importantes:
 - ETUP llega a marzo de 2025 y no desagrega estaciones.
 - La densidad calculada con el área del Marco Geoestadístico 2020 puede diferir un poco de la cifra publicada del Censo.
 - El mapa usa polígonos INEGI MG 2020, medianas de coordenadas DENUE 11_2026 por asentamiento y CP, y líneas más estaciones GTFS SEMOVI de octubre 2022 (195 del Metro y 290 del Metrobús). Si una zona no tiene coordenada válida, no se dibuja.
+- La capa de competencia (`data/geo/cdmx_competencia_5_redes.geojson`) reúne 1,379 puntos de Mercado Libre, AMPM, Rapiboy, PuntoPost y Pickit consultados el 2026-12-20. Rapiboy incluye 5 puntos en CDMX y 6 en Estado de México de la lista oficial del usuario. Pickit puede tener un tope de 600 puntos nacionales. Mercado Libre proviene del barrido oficial del flujo de entrega.
 
 ## Licencia de los datos
 

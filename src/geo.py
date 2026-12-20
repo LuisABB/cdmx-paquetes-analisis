@@ -95,6 +95,7 @@ def copiar_geojson_dashboard(destino: Path | None = None) -> Path:
                 "cdmx_metrobus_lineas.geojson": "geo_metrobus",
                 "cdmx_metro_estaciones.geojson": "geo_metro_estaciones",
                 "cdmx_metrobus_estaciones.geojson": "geo_metrobus_estaciones",
+                "cdmx_competencia_5_redes.geojson": "geo_competencia",
             }[nombre]
         ]
         shutil.copy2(origen, carpeta / nombre)
@@ -114,6 +115,12 @@ def resumen_geo() -> dict[str, Any]:
     metrobus_est = json.loads(
         Path(FILES["geo_metrobus_estaciones"]).read_text(encoding="utf-8")
     )
+    competencia = json.loads(Path(FILES["geo_competencia"]).read_text(encoding="utf-8"))
+    conteos: dict[str, int] = {}
+    for feat in competencia.get("features", []):
+        red = str(feat.get("properties", {}).get("red", ""))
+        if red:
+            conteos[red] = conteos.get(red, 0) + 1
     archivos = []
     for item in fuentes.get("archivos", []):
         archivos.append(
@@ -132,12 +139,15 @@ def resumen_geo() -> dict[str, Any]:
         "n_lineas_metrobus": len(metrobus.get("features", [])),
         "n_estaciones_metro": len(metro_est.get("features", [])),
         "n_estaciones_metrobus": len(metrobus_est.get("features", [])),
+        "n_competencia": len(competencia.get("features", [])),
+        "conteos_competencia": conteos,
         "archivos_tablero": [
             "data/geo/cdmx_alcaldias.geojson",
             "data/geo/cdmx_metro_lineas.geojson",
             "data/geo/cdmx_metrobus_lineas.geojson",
             "data/geo/cdmx_metro_estaciones.geojson",
             "data/geo/cdmx_metrobus_estaciones.geojson",
+            "data/geo/cdmx_competencia_5_redes.geojson",
         ],
         "fuentes": archivos,
         "nota": (
@@ -146,6 +156,8 @@ def resumen_geo() -> dict[str, Any]:
             "DENUE 11_2026 por asentamiento y CP. Las líneas y estaciones de Metro "
             "y Metrobús salen del GTFS oficial de SEMOVI (octubre 2022): "
             "195 estaciones del Metro y 290 del Metrobús. "
+            "La competencia directa incluye Mercado Libre, AMPM, Rapiboy, "
+            "PuntoPost y Pickit, consultadas el 2026-12-20. "
             "Si una zona no tiene coordenadas válidas, no se dibuja el punto."
         ),
     }

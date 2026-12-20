@@ -221,6 +221,34 @@
         "geometrias_validas": true
       },
       "notas": "GTFS de octubre 2022. Las estaciones de transbordo aparecen una vez por línea."
+    },
+    {
+      "archivo": "data/geo/cdmx_competencia_5_redes.geojson",
+      "contenido": "1,379 puntos de competencia directa: Mercado Libre (317), AMPM (46), Rapiboy (11), PuntoPost (704) y Pickit (301)",
+      "fuente": "Fuentes oficiales de cada red consultadas el 2026-12-20: flujo de entrega de Mercado Libre, localizador AMPM, lista oficial de Rapiboy proporcionada por el usuario, red PuntoPost y red Pickit",
+      "fecha_consulta": "2026-12-20",
+      "propiedades": [
+        "red",
+        "nombre",
+        "direccion",
+        "colonia",
+        "codigo_postal",
+        "alcaldia",
+        "entidad",
+        "en_cdmx",
+        "horario"
+      ],
+      "features": 1379,
+      "conteos": {
+        "Mercado Libre": 317,
+        "AMPM": 46,
+        "Rapiboy": 11,
+        "PuntoPost": 704,
+        "Pickit": 301
+      },
+      "tamano_bytes": 584538,
+      "sha256": "89e02b10c5791eefa056b965236bf15bfa8b5d28921a7b4be53ee6e38db7c540",
+      "notas": "Pickit: posible tope de 600 puntos a nivel nacional en la consulta. Mercado Libre: barrido oficial del flujo de entrega. Rapiboy: lista oficial proporcionada por el usuario (5 puntos en CDMX y 6 en Estado de México). AMPM, PuntoPost y Pickit: puntos en CDMX según la consulta del 2026-12-20. Coordenadas en WGS84; no se inventaron puntos."
     }
   ],
   "descartes_fuentes": {

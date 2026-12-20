@@ -82,6 +82,7 @@ def test_pipeline_exporta_json_dashboard():
     assert (DASHBOARD_GEO_DIR / "cdmx_metrobus_lineas.geojson").exists()
     assert (DASHBOARD_GEO_DIR / "cdmx_metro_estaciones.geojson").exists()
     assert (DASHBOARD_GEO_DIR / "cdmx_metrobus_estaciones.geojson").exists()
+    assert (DASHBOARD_GEO_DIR / "cdmx_competencia_5_redes.geojson").exists()
     alcaldias_geo = json.loads(
         (DASHBOARD_GEO_DIR / "cdmx_alcaldias.geojson").read_text(encoding="utf-8")
     )
@@ -107,6 +108,18 @@ def test_pipeline_exporta_json_dashboard():
     assert payload["geo"]["n_lineas_metrobus"] == 7
     assert payload["geo"]["n_estaciones_metro"] == 195
     assert payload["geo"]["n_estaciones_metrobus"] == 290
+    competencia = json.loads(
+        (DASHBOARD_GEO_DIR / "cdmx_competencia_5_redes.geojson").read_text(encoding="utf-8")
+    )
+    assert len(competencia["features"]) == 1379
+    assert payload["geo"]["n_competencia"] == 1379
+    assert payload["geo"]["conteos_competencia"] == {
+        "Mercado Libre": 317,
+        "AMPM": 46,
+        "Rapiboy": 11,
+        "PuntoPost": 704,
+        "Pickit": 301,
+    }
     assert payload["fuentes"]["geograficas"]
 
     clustering = payload["clustering"]

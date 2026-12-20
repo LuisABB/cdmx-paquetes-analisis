@@ -63,6 +63,44 @@ interface ColeccionAlcaldias {
   }>;
 }
 
+interface PuntoCompetencia {
+  type: string;
+  properties: {
+    red: string;
+    nombre: string;
+    direccion: string | null;
+    colonia: string | null;
+    codigo_postal: string | null;
+    alcaldia: string | null;
+    entidad: string | null;
+    en_cdmx: boolean;
+    horario: string | null;
+  };
+  geometry: GeoJSON.Point;
+}
+
+interface ColeccionCompetencia {
+  type: string;
+  features: PuntoCompetencia[];
+}
+
+interface RedCompetencia {
+  clave: string;
+  etiqueta: string;
+  conteo: number;
+  color: string;
+  borde: string;
+  radio: number;
+}
+
+const REDES_COMPETENCIA: RedCompetencia[] = [
+  { clave: 'Mercado Libre', etiqueta: 'Mercado Libre', conteo: 317, color: '#FFE600', borde: '#2D3277', radio: 4.5 },
+  { clave: 'AMPM', etiqueta: 'AMPM', conteo: 46, color: '#0D47A1', borde: '#ffffff', radio: 4.5 },
+  { clave: 'Rapiboy', etiqueta: 'Rapiboy', conteo: 11, color: '#E53935', borde: '#ffffff', radio: 6 },
+  { clave: 'PuntoPost', etiqueta: 'PuntoPost', conteo: 704, color: '#7B1FA2', borde: '#ffffff', radio: 4 },
+  { clave: 'Pickit', etiqueta: 'Pickit', conteo: 301, color: '#00A878', borde: '#ffffff', radio: 4.5 },
+];
+
 @Component({
   selector: 'app-mapa-cdmx',
   template: `
@@ -81,6 +119,20 @@ interface ColeccionAlcaldias {
           </select>
         </label>
         <button type="button" class="boton" (click)="centrar()">Centrar CDMX</button>
+      </div>
+      <div class="controles-mapa competencia">
+        <span class="etiqueta-grupo">Competencia:</span>
+        @for (red of redesCompetencia; track red.clave) {
+          <label>
+            <input
+              type="checkbox"
+              [checked]="redActiva(red.clave)"
+              (change)="toggleRed(red.clave, $event)"
+            />
+            <i class="punto-red" [style.background]="red.color" [style.borderColor]="red.borde"></i>
+            {{ red.etiqueta }} ({{ red.conteo }})
+          </label>
+        }
       </div>
       <div #lienzo class="lienzo-mapa" role="img" aria-label="Mapa interactivo de la Ciudad de México"></div>
       <div class="leyenda">
@@ -102,6 +154,16 @@ interface ColeccionAlcaldias {
           <p><i class="estacion"></i> Círculos blancos con borde de color: estaciones</p>
         </div>
       </div>
+      @if (hayCompetenciaActiva()) {
+        <div class="leyenda-competencia">
+          <strong>Competencia activa</strong>
+          @for (red of redesCompetencia; track red.clave) {
+            @if (redActiva(red.clave)) {
+              <span><i class="punto-red" [style.background]="red.color" [style.borderColor]="red.borde"></i> {{ red.etiqueta }}</span>
+            }
+          }
+        </div>
+      }
       @if (errorCarga()) {
         <p class="aviso">{{ errorCarga() }}</p>
       }
@@ -116,6 +178,23 @@ interface ColeccionAlcaldias {
       align-items: center;
     }
     .controles-mapa label { display: flex; gap: 0.35rem; align-items: center; color: #1c2430; }
+    .etiqueta-grupo { font-weight: 700; color: #16324f; }
+    .punto-red {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(22, 50, 79, 0.15);
+    }
+    .leyenda-competencia {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+    .leyenda-competencia span { display: inline-flex; gap: 0.3rem; align-items: center; }
     .lienzo-mapa {
       width: 100%;
       height: 680px;
@@ -183,6 +262,14 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
   readonly verMetrobus = signal(true);
   readonly topN = signal(30);
   readonly errorCarga = signal<string | null>(null);
+  readonly redesCompetencia = REDES_COMPETENCIA;
+  readonly redesActivas = signal<Record<string, boolean>>({
+    'Mercado Libre': false,
+    AMPM: false,
+    Rapiboy: false,
+    PuntoPost: false,
+    Pickit: false,
+  });
 
   private readonly lienzo = viewChild.required<ElementRef<HTMLDivElement>>('lienzo');
   private mapa: L.Map | null = null;
@@ -192,6 +279,8 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
   private capaMetrobus: L.GeoJSON | null = null;
   private capaEstacionesMetro: L.GeoJSON | null = null;
   private capaEstacionesMetrobus: L.GeoJSON | null = null;
+  private capasCompetencia = new Map<string, L.GeoJSON>();
+  private rendererCompetencia: L.Canvas | null = null;
   private alcaldiasGeo: ColeccionAlcaldias | null = null;
   private vistaLista = false;
 
@@ -204,6 +293,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
       this.verZonas();
       this.verMetro();
       this.verMetrobus();
+      this.redesActivas();
       this.topN();
       if (this.vistaLista) {
         this.pintarCapas();
@@ -224,13 +314,17 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     }).addTo(this.mapa);
     this.mapa.createPane('lineasTransporte');
     this.mapa.createPane('estacionesTransporte');
+    this.mapa.createPane('competenciaRedes');
     this.mapa.createPane('zonasPrioritarias');
     const paneLineas = this.mapa.getPane('lineasTransporte');
     const paneEstaciones = this.mapa.getPane('estacionesTransporte');
+    const paneCompetencia = this.mapa.getPane('competenciaRedes');
     const paneZonas = this.mapa.getPane('zonasPrioritarias');
     if (paneLineas) paneLineas.style.zIndex = '410';
     if (paneEstaciones) paneEstaciones.style.zIndex = '450';
+    if (paneCompetencia) paneCompetencia.style.zIndex = '520';
     if (paneZonas) paneZonas.style.zIndex = '650';
+    this.rendererCompetencia = L.canvas({ pane: 'competenciaRedes', padding: 0.3 });
     this.mapa.on('zoomend', () => this.actualizarRadiosEstaciones());
     this.vistaLista = true;
     void this.cargarCapas();
@@ -254,6 +348,19 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     this.topN.set(Number((evento.target as HTMLSelectElement).value));
   }
 
+  redActiva(clave: string): boolean {
+    return Boolean(this.redesActivas()[clave]);
+  }
+
+  hayCompetenciaActiva(): boolean {
+    return Object.values(this.redesActivas()).some(Boolean);
+  }
+
+  toggleRed(clave: string, evento: Event): void {
+    const activo = (evento.target as HTMLInputElement).checked;
+    this.redesActivas.update((actual) => ({ ...actual, [clave]: activo }));
+  }
+
   centrar(): void {
     if (!this.mapa) {
       return;
@@ -267,12 +374,13 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
 
   private async cargarCapas(): Promise<void> {
     try {
-      const [alcaldias, metro, metrobus, metroEst, metrobusEst] = await Promise.all([
+      const [alcaldias, metro, metrobus, metroEst, metrobusEst, competencia] = await Promise.all([
         fetch('/data/geo/cdmx_alcaldias.geojson').then((r) => r.json() as Promise<ColeccionAlcaldias>),
         fetch('/data/geo/cdmx_metro_lineas.geojson').then((r) => r.json() as Promise<ColeccionLineas>),
         fetch('/data/geo/cdmx_metrobus_lineas.geojson').then((r) => r.json() as Promise<ColeccionLineas>),
         fetch('/data/geo/cdmx_metro_estaciones.geojson').then((r) => r.json() as Promise<ColeccionEstaciones>),
         fetch('/data/geo/cdmx_metrobus_estaciones.geojson').then((r) => r.json() as Promise<ColeccionEstaciones>),
+        fetch('/data/geo/cdmx_competencia_5_redes.geojson').then((r) => r.json() as Promise<ColeccionCompetencia>),
       ]);
       this.alcaldiasGeo = alcaldias;
       if (!this.mapa) {
@@ -299,6 +407,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
       });
       this.capaEstacionesMetro = this.crearCapaEstaciones(metroEst, 'metro');
       this.capaEstacionesMetrobus = this.crearCapaEstaciones(metrobusEst, 'metrobus');
+      this.crearCapasCompetencia(competencia);
       this.pintarCapas();
       this.centrar();
     } catch {
@@ -318,6 +427,9 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     this.capaMetrobus?.remove();
     this.capaEstacionesMetro?.remove();
     this.capaEstacionesMetrobus?.remove();
+    for (const capa of this.capasCompetencia.values()) {
+      capa.remove();
+    }
 
     const porCve = new Map(this.ranking().map((fila) => [fila.cve_alcaldia, fila]));
     const scores = this.ranking().map((fila) => fila.score_vivo);
@@ -393,10 +505,59 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     if (this.verMetro() && this.capaEstacionesMetro) {
       this.capaEstacionesMetro.addTo(this.mapa);
     }
+    for (const red of this.redesCompetencia) {
+      const capa = this.capasCompetencia.get(red.clave);
+      if (this.redActiva(red.clave) && capa) {
+        capa.addTo(this.mapa);
+      }
+    }
     if (this.verZonas() && this.capaZonas) {
       this.capaZonas.addTo(this.mapa);
     }
     this.actualizarRadiosEstaciones();
+  }
+
+  private crearCapasCompetencia(coleccion: ColeccionCompetencia): void {
+    this.capasCompetencia.clear();
+    for (const red of this.redesCompetencia) {
+      const feats = coleccion.features.filter((feat) => feat.properties.red === red.clave);
+      const capa = L.geoJSON(
+        { type: 'FeatureCollection', features: feats } as GeoJSON.GeoJsonObject,
+        {
+          pane: 'competenciaRedes',
+          pointToLayer: (_feat, latlng) =>
+            L.circleMarker(latlng, {
+              pane: 'competenciaRedes',
+              renderer: this.rendererCompetencia ?? undefined,
+              radius: red.radio,
+              fillColor: red.color,
+              fillOpacity: 0.95,
+              color: red.borde,
+              weight: red.clave === 'Mercado Libre' ? 1.5 : 1.2,
+            }),
+          onEachFeature: (feat, layer) =>
+            this.enlazarCompetencia(feat as PuntoCompetencia, layer),
+        },
+      );
+      this.capasCompetencia.set(red.clave, capa);
+    }
+  }
+
+  private enlazarCompetencia(feat: PuntoCompetencia, layer: L.Layer): void {
+    const p = feat.properties;
+    const lugar = p.en_cdmx ? 'Alcaldía' : 'Municipio';
+    const partes = [
+      `<strong>${p.red}</strong> · ${p.nombre || 'Sin nombre'}`,
+      p.direccion ? `Dirección: ${p.direccion}` : '',
+      p.colonia || p.codigo_postal
+        ? `Colonia/CP: ${p.colonia || '—'} · ${p.codigo_postal || '—'}`
+        : '',
+      p.alcaldia ? `${lugar}: ${p.alcaldia}` : '',
+      p.horario ? `Horario: ${p.horario}` : '',
+    ].filter(Boolean);
+    const html = partes.join('<br>');
+    layer.bindTooltip(`${p.red} · ${p.nombre || 'Punto'}`, { sticky: true });
+    layer.bindPopup(html);
   }
 
   private crearCapaEstaciones(

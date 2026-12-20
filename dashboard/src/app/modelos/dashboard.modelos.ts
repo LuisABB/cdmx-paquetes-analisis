@@ -234,6 +234,8 @@ export interface DashboardData {
     n_lineas_metrobus: number;
     n_estaciones_metro: number;
     n_estaciones_metrobus: number;
+    n_competencia: number;
+    conteos_competencia: Record<string, number>;
     nota: string;
     fuentes: {
       archivo: string;
