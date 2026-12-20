@@ -86,6 +86,9 @@ export interface Colonia {
   rank_comercio_digital: number;
   score_densidad_poblacion: number;
   rank_densidad_poblacion: number;
+  latitud: number | null;
+  longitud: number | null;
+  tiene_coordenadas: boolean;
 }
 
 export interface PerfilCluster {
@@ -222,6 +225,21 @@ export interface DashboardData {
     nota: string;
     ranking: Colonia[];
     top_100_balanceado: Colonia[];
+    n_con_coordenadas: number;
+  };
+  geo: {
+    crs: string;
+    n_alcaldias: number;
+    n_lineas_metro: number;
+    n_lineas_metrobus: number;
+    nota: string;
+    fuentes: {
+      archivo: string;
+      contenido: string;
+      fuente: string;
+      url_origen: string | null;
+      features: number | null;
+    }[];
   };
   clustering: {
     k: number;
@@ -260,6 +278,13 @@ export interface DashboardData {
   fuentes: {
     generado_fuentes: string;
     fuentes: Fuente[];
+    geograficas: {
+      archivo: string;
+      contenido: string;
+      fuente: string;
+      url_origen: string | null;
+      features: number | null;
+    }[];
   };
   metodologia: {
     indice: string;

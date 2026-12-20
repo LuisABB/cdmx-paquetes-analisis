@@ -20,6 +20,13 @@ from src.config import (
     N_ALCALDIAS,
     VARS_CLUSTER,
 )
+from src.geo import (
+    asignar_coords_colonia,
+    cargar_coords_colonias,
+    copiar_geojson_dashboard,
+    indice_coords,
+    resumen_geo,
+)
 ETIQUETAS_VARIABLE = {
     "densidad_comercial_km2": "Densidad comercial (unidades/km²)",
     "comercio_menor_46": "Comercio al por menor (SCIAN 46)",
@@ -351,20 +358,28 @@ def _alcaldias(
 def _colonias(ranking_col: pd.DataFrame) -> dict[str, Any]:
     ordenado = ranking_col.sort_values("rank_balanceado").reset_index(drop=True)
     registros = _registros(ordenado)
+    indice = indice_coords(cargar_coords_colonias())
+    n_con_coords = 0
     for fila in registros:
         if fila.get("codigo_postal") is not None:
             fila["codigo_postal"] = str(fila["codigo_postal"]).zfill(5)
         if fila.get("cve_alcaldia") is not None:
             fila["cve_alcaldia"] = str(fila["cve_alcaldia"]).zfill(3)
+        asignar_coords_colonia(fila, indice)
+        if fila.get("tiene_coordenadas"):
+            n_con_coords += 1
     return {
         "min_unidades": MIN_UNIDADES_COLONIA,
         "n_ranking": len(registros),
+        "n_con_coordenadas": n_con_coords,
         "nota": (
             "El ranking de colonias usa DENUE por asentamiento y CP. "
             "Entran zonas con al menos "
             f"{MIN_UNIDADES_COLONIA} establecimientos. "
             "La presencia digital y la densidad son las de la alcaldía, "
-            "porque el extracto por asentamiento no trae sitio web ni población de colonia."
+            "porque el extracto por asentamiento no trae sitio web ni población de colonia. "
+            "Las coordenadas del mapa son la mediana DENUE del mismo cruce "
+            "alcaldía + asentamiento + CP; si no hay coordenada válida, el punto se omite."
         ),
         "ranking": registros,
         "top_100_balanceado": registros[:100],
@@ -444,6 +459,9 @@ def construir_payload(contexto: dict) -> dict[str, Any]:
                 "INEGI Marco Geoestadístico 2020",
                 "CONAPO conciliación y proyecciones 2010–2030 (entidad)",
                 "INEGI ETUP 2022–marzo 2025",
+                "INEGI Marco Geoestadístico 2020 (polígonos de alcaldías)",
+                "INEGI DENUE 11_2026 (medianas de coordenadas por asentamiento y CP)",
+                "SEMOVI GTFS octubre 2022 (líneas de Metro y Metrobús)",
             ],
             "extras_integrados": extras_json["integrados"],
             "aviso_datos": (
@@ -461,6 +479,7 @@ def construir_payload(contexto: dict) -> dict[str, Any]:
         "alcaldias": _alcaldias(features_alc, ranking_alc, asignacion),
         "sensibilidad_alcaldias": _registros(sensibilidad),
         "colonias": _colonias(ranking_col),
+        "geo": resumen_geo(),
         "clustering": {
             "k": int(cluster["k"]),
             "silhouette": float(cluster["silhouette"]),
@@ -514,7 +533,10 @@ def construir_payload(contexto: dict) -> dict[str, Any]:
             ),
         },
         "indicadores_publicados": _registros(indicadores),
-        "fuentes": _fuentes_resumen(),
+        "fuentes": {
+            **_fuentes_resumen(),
+            "geograficas": resumen_geo()["fuentes"],
+        },
         "metodologia": {
             "indice": (
                 "Cada variable se escala Min-Max a [0, 1]. La competencia de "
@@ -574,6 +596,7 @@ def exportar_dashboard(contexto: dict, destino: Path | None = None) -> Path:
     ruta = Path(destino) if destino is not None else DASHBOARD_DATA_PATH
     ruta.parent.mkdir(parents=True, exist_ok=True)
     payload = construir_payload(contexto)
+    copiar_geojson_dashboard()
     ruta.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False),
         encoding="utf-8",

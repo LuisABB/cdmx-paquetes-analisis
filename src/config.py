@@ -7,12 +7,14 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 DERIVED_DIR = DATA_DIR / "derived"
 EXTRA_DIR = DATA_DIR / "extra"
+GEO_DIR = DATA_DIR / "geo"
 OUTPUT_DIR = ROOT / "outputs"
 CHARTS_DIR = OUTPUT_DIR / "charts"
 TABLES_DIR = OUTPUT_DIR / "tables"
 REPORT_PATH = OUTPUT_DIR / "REPORTE_CDMX_PAQUETES.md"
 DASHBOARD_DIR = ROOT / "dashboard"
 DASHBOARD_DATA_PATH = DASHBOARD_DIR / "public" / "data" / "dashboard_data.json"
+DASHBOARD_GEO_DIR = DASHBOARD_DIR / "public" / "data" / "geo"
 
 # Archivos de entrada verificados (copias locales de fuentes oficiales).
 FILES = {
@@ -27,7 +29,24 @@ FILES = {
     "indicadores_publicados": RAW_DIR / "indicadores_nivel_cdmx_publicados.csv",
     "sources_json": RAW_DIR / "sources.json",
     "sources_md": RAW_DIR / "SOURCES.md",
+    "geo_alcaldias": GEO_DIR / "cdmx_alcaldias.geojson",
+    "geo_coords_colonias": GEO_DIR / "denue_asentamientos_coords.csv",
+    "geo_metro": GEO_DIR / "cdmx_metro_lineas.geojson",
+    "geo_metrobus": GEO_DIR / "cdmx_metrobus_lineas.geojson",
+    "geo_sources": GEO_DIR / "geo_sources.json",
 }
+
+GEOJSON_DASHBOARD = (
+    "cdmx_alcaldias.geojson",
+    "cdmx_metro_lineas.geojson",
+    "cdmx_metrobus_lineas.geojson",
+)
+
+# Caja de validación WGS84 documentada en data/geo/geo_sources.json.
+GEO_LAT_MIN = 19.0
+GEO_LAT_MAX = 19.65
+GEO_LON_MIN = -99.45
+GEO_LON_MAX = -98.9
 
 # Totales de control documentados en SOURCES.md / sources.json.
 DENUE_TOTAL_ESPERADO = 463_740

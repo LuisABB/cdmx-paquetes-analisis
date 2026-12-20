@@ -16,6 +16,7 @@ Todo el análisis usa **solo** los archivos oficiales copiados en `data/`. No se
 6. Resume tendencias de transporte INEGI ETUP 2022–2025 (mensual, anual, participación, crecimiento interanual y estacionalidad).
 7. Arma el reporte de población: Censo 2010–2020 por alcaldía y CONAPO 2020–2030 (cambio anual y diario promedio).
 8. Genera `outputs/charts/*.png`, `outputs/tables/*.csv`, `outputs/REPORTE_CDMX_PAQUETES.md` y `dashboard/public/data/dashboard_data.json`.
+9. Copia las capas del mapa (`data/geo/`) a `dashboard/public/data/geo/` y cruza coordenadas reales DENUE con las colonias del ranking.
 
 Si existen archivos en `data/extra/` (afluencia diaria de Metro y Metrobús, o proyecciones municipales CONAPO), el pipeline los integra solo.
 
@@ -67,6 +68,7 @@ Al terminar revisa:
 - `outputs/tables/`
 - `outputs/charts/`
 - `dashboard/public/data/dashboard_data.json`
+- `dashboard/public/data/geo/` (alcaldías, Metro y Metrobús)
 
 El pipeline no necesita internet: lee `data/raw/` y `data/derived/`.
 
@@ -85,7 +87,7 @@ Luego abre [http://localhost:4200](http://localhost:4200).
 
 Vistas incluidas:
 
-- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías.
+- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías y un mapa interactivo (coropleta, mejores zonas, Metro y Metrobús).
 - Alcaldías, colonias y códigos postales, clusters/PCA, transporte ETUP, evolución poblacional y fuentes.
 
 Para recompilar:
@@ -129,6 +131,7 @@ Si el portal bloquea la descarga automática, baja los CSV a mano desde:
 ```
 data/raw/          Fuentes y extractos oficiales
 data/derived/      Resúmenes DENUE, población y ETUP ya agregados
+data/geo/          Polígonos, coordenadas DENUE y líneas GTFS
 data/extra/        Descargas opcionales (vacío al clonar)
 scripts/           fetch_extra_cdmx_data.py
 src/               Módulos del pipeline
@@ -153,6 +156,7 @@ Módulos principales:
 | `src/charts.py` | Gráficas PNG |
 | `src/report.py` | Reporte en español |
 | `src/dashboard_export.py` | JSON tipado para el dashboard Angular |
+| `src/geo.py` | Cruce de coordenadas y copia de GeoJSON al tablero |
 
 ## Fuentes y limitaciones
 
@@ -166,6 +170,7 @@ Puntos importantes:
 - Censo 2020 es el último conteo. CONAPO cubre la entidad; la proyección por alcaldía es opcional.
 - ETUP llega a marzo de 2025 y no desagrega estaciones.
 - La densidad calculada con el área del Marco Geoestadístico 2020 puede diferir un poco de la cifra publicada del Censo.
+- El mapa usa polígonos INEGI MG 2020, medianas de coordenadas DENUE 11_2026 por asentamiento y CP, y trazos GTFS SEMOVI de octubre 2022. Si una zona no tiene coordenada válida, no se dibuja.
 
 ## Licencia de los datos
 

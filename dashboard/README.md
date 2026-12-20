@@ -1,6 +1,6 @@
 # Dashboard Angular — CDMX paquetes
 
-Tablero local en español. Lee únicamente `public/data/dashboard_data.json`, generado por `python run_pipeline.py` en la raíz del repositorio.
+Tablero local en español. Lee `public/data/dashboard_data.json` y las capas de `public/data/geo/`, generadas por `python run_pipeline.py` en la raíz del repositorio. El mapa de `/resumen` usa polígonos de alcaldías, coordenadas DENUE de colonias y líneas GTFS de Metro y Metrobús.
 
 ## Requisitos
 

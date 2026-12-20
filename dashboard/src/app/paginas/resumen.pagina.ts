@@ -1,13 +1,14 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ChartConfiguration } from 'chart.js';
 import { GraficaComponent } from '../componentes/grafica.component';
+import { MapaCdmxComponent } from '../componentes/mapa-cdmx.component';
 import { DatosServicio } from '../servicios/datos.servicio';
 import { IndiceServicio } from '../servicios/indice.servicio';
 import { fmt1, fmt2, fmtEntero, fmtPct } from '../utilidades/formato';
 
 @Component({
   selector: 'app-resumen',
-  imports: [GraficaComponent],
+  imports: [GraficaComponent, MapaCdmxComponent],
   template: `
     @if (datos.datos(); as payload) {
       <section class="pagina">
@@ -50,6 +51,20 @@ import { fmt1, fmt2, fmtEntero, fmtPct } from '../utilidades/formato';
             <span>Participación del Metro en ETUP 2024</span>
           </article>
         </div>
+
+        <article class="tarjeta">
+          <h3>Mapa interactivo de la Ciudad de México</h3>
+          <p>
+            Las alcaldías se colorean con el puntaje en vivo del simulador.
+            Los puntos son las mejores colonias/CP con coordenadas reales DENUE.
+            Las líneas de Metro y Metrobús usan el color oficial del GTFS de SEMOVI.
+          </p>
+          <app-mapa-cdmx
+            [ranking]="ranking()"
+            [colonias]="payload.colonias.ranking"
+            [escenario]="escenarioClave()"
+          />
+        </article>
 
         <div class="dos">
           <article class="tarjeta">

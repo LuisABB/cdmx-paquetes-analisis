@@ -2,7 +2,12 @@
 
 import json
 
-from src.config import DASHBOARD_DATA_PATH, DENUE_TOTAL_ESPERADO, N_ALCALDIAS
+from src.config import (
+    DASHBOARD_DATA_PATH,
+    DASHBOARD_GEO_DIR,
+    DENUE_TOTAL_ESPERADO,
+    N_ALCALDIAS,
+)
 from src.pipeline import ejecutar
 
 
@@ -56,6 +61,41 @@ def test_pipeline_exporta_json_dashboard():
     colonia = payload["colonias"]["ranking"][0]
     assert len(str(colonia["codigo_postal"])) == 5
     assert "asentamiento" in colonia and "alcaldia" in colonia
+    assert payload["colonias"]["n_con_coordenadas"] >= 50
+    con_coords = [
+        fila
+        for fila in payload["colonias"]["top_100_balanceado"]
+        if fila.get("tiene_coordenadas")
+    ]
+    assert len(con_coords) >= 40
+    assert 19.0 <= con_coords[0]["latitud"] <= 19.65
+    assert -99.45 <= con_coords[0]["longitud"] <= -98.9
+    sin_inventar = [
+        fila
+        for fila in payload["colonias"]["ranking"]
+        if not fila.get("tiene_coordenadas")
+    ]
+    assert all(fila.get("latitud") is None and fila.get("longitud") is None for fila in sin_inventar)
+
+    assert (DASHBOARD_GEO_DIR / "cdmx_alcaldias.geojson").exists()
+    assert (DASHBOARD_GEO_DIR / "cdmx_metro_lineas.geojson").exists()
+    assert (DASHBOARD_GEO_DIR / "cdmx_metrobus_lineas.geojson").exists()
+    alcaldias_geo = json.loads(
+        (DASHBOARD_GEO_DIR / "cdmx_alcaldias.geojson").read_text(encoding="utf-8")
+    )
+    metro_geo = json.loads(
+        (DASHBOARD_GEO_DIR / "cdmx_metro_lineas.geojson").read_text(encoding="utf-8")
+    )
+    metrobus_geo = json.loads(
+        (DASHBOARD_GEO_DIR / "cdmx_metrobus_lineas.geojson").read_text(encoding="utf-8")
+    )
+    assert len(alcaldias_geo["features"]) == 16
+    assert len(metro_geo["features"]) == 12
+    assert len(metrobus_geo["features"]) == 7
+    assert payload["geo"]["n_alcaldias"] == 16
+    assert payload["geo"]["n_lineas_metro"] == 12
+    assert payload["geo"]["n_lineas_metrobus"] == 7
+    assert payload["fuentes"]["geograficas"]
 
     clustering = payload["clustering"]
     assert clustering["k"] >= 2

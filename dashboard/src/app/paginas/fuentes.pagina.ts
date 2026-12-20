@@ -57,6 +57,37 @@ import { fmtEntero } from '../utilidades/formato';
         </article>
 
         <article class="tarjeta">
+          <h3>Fuentes geográficas del mapa</h3>
+          <p>{{ payload.geo.nota }}</p>
+          <div class="tabla-wrap">
+            <table class="tabla-ancha">
+              <thead>
+                <tr>
+                  <th>Archivo</th>
+                  <th>Contenido</th>
+                  <th>Fuente</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of payload.fuentes.geograficas; track item.archivo) {
+                  <tr>
+                    <td>{{ item.archivo }}</td>
+                    <td>{{ item.contenido }}</td>
+                    <td>
+                      @if (item.url_origen) {
+                        <a [href]="item.url_origen" target="_blank" rel="noreferrer">{{ item.fuente }}</a>
+                      } @else {
+                        {{ item.fuente }}
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="tarjeta">
           <h3>Datos extra desde México</h3>
           <p>{{ payload.metodologia.datos_extra.instruccion }}</p>
           <ul>
