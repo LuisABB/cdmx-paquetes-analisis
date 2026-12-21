@@ -143,12 +143,62 @@ label.campo {
 }
 
 input[type="search"],
+input[type="number"],
 select {
   min-width: 220px;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--linea);
   border-radius: 10px;
   background: white;
+}
+
+.marcador-local {
+  background: transparent;
+  border: 0;
+}
+
+.icono-renta-mapa,
+.icono-renta-leyenda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #15803d;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #14532d;
+}
+
+.icono-renta-leyenda {
+  width: 18px;
+  height: 18px;
+  font-size: 0.78rem;
+}
+
+.badge-venta-popup,
+.badge-renta-popup {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.badge-venta-popup { background: #16324f; }
+.badge-renta-popup { background: #15803d; }
+
+.icono-casa-leyenda {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: #16324f;
+  clip-path: polygon(50% 0, 100% 42%, 82% 42%, 82% 100%, 18% 100%, 18% 42%, 0 42%);
+  vertical-align: middle;
 }
 
 .aviso {

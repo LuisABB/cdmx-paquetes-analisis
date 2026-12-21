@@ -29,6 +29,17 @@ export function fmt2(valor: number | null | undefined): string {
   return dosDecimales.format(valor);
 }
 
+export function fmtMoneda(valor: number | null | undefined): string {
+  if (valor === null || valor === undefined || Number.isNaN(valor)) {
+    return 'N/D';
+  }
+  return valor.toLocaleString('es-MX', {
+    style: 'currency',
+    currency: 'MXN',
+    maximumFractionDigits: valor >= 1000 ? 0 : 2,
+  });
+}
+
 export function fmtPct(valor: number | null | undefined, decimales = 2): string {
   if (valor === null || valor === undefined || Number.isNaN(valor)) {
     return '—';

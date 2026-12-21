@@ -1,10 +1,11 @@
 # Dashboard Angular — CDMX paquetes
 
-Tablero local en español. Lee `public/data/dashboard_data.json` y las capas de `public/data/geo/`, generadas por `python run_pipeline.py` en la raíz del repositorio. El mapa de `/resumen` usa polígonos de alcaldías, coordenadas DENUE de colonias y líneas GTFS de Metro y Metrobús.
+Tablero local en español. Lee `public/data/dashboard_data.json` y las capas de `public/data/geo/`, generadas por `python run_pipeline.py` en la raíz del repositorio. El mapa de `/resumen` usa polígonos de alcaldías, coordenadas DENUE de colonias, líneas GTFS de Metro y Metrobús, y los locales comerciales de Tecnocasa de `public/data/tecnocasa_locales_cdmx.json` (casa = venta, `$` = renta).
 
 ## Requisitos
 
 - Node.js 20 o superior
+- Python 3 (solo librería estándar) para refrescar los locales de Tecnocasa
 - El JSON del pipeline (ya viene incluido; se regenera al correr el análisis)
 
 ## Cómo correrlo
@@ -17,6 +18,8 @@ cd dashboard
 npm install
 npm start
 ```
+
+`npm start` ejecuta primero `python3 ../scripts/refresh_tecnocasa.py --allow-fallback` para actualizar los locales de Tecnocasa. Si la consulta falla, se conserva el JSON existente. `npm run start:fast` omite el scraping. `npm run refresh:locales` actualiza los datos a mano.
 
 Abre `http://localhost:4200`.
 

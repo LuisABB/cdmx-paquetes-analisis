@@ -1,9 +1,10 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { ChartConfiguration } from 'chart.js';
 import { GraficaComponent } from '../componentes/grafica.component';
 import { MapaCdmxComponent } from '../componentes/mapa-cdmx.component';
 import { DatosServicio } from '../servicios/datos.servicio';
 import { IndiceServicio } from '../servicios/indice.servicio';
+import { LocalesServicio } from '../servicios/locales.servicio';
 import { fmt1, fmt2, fmtEntero, fmtPct } from '../utilidades/formato';
 
 @Component({
@@ -58,11 +59,17 @@ import { fmt1, fmt2, fmtEntero, fmtPct } from '../utilidades/formato';
             Las alcaldías se colorean con el puntaje en vivo del simulador.
             Los puntos son las mejores colonias/CP con coordenadas reales DENUE.
             Las líneas de Metro y Metrobús usan el color oficial del GTFS de SEMOVI.
+            Los locales de Tecnocasa aparecen como casa (venta) o $ (renta).
           </p>
+          @if (locales.error(); as mensaje) {
+            <p class="aviso">{{ mensaje }}</p>
+          }
           <app-mapa-cdmx
             [ranking]="ranking()"
             [colonias]="payload.colonias.ranking"
             [escenario]="escenarioClave()"
+            [locales]="locales.datos()?.locales ?? []"
+            [fechaLocales]="locales.datos()?.fecha_consulta ?? null"
           />
         </article>
 
@@ -164,8 +171,9 @@ import { fmt1, fmt2, fmtEntero, fmtPct } from '../utilidades/formato';
     }
   `,
 })
-export class ResumenPagina {
+export class ResumenPagina implements OnInit {
   readonly datos = inject(DatosServicio);
+  readonly locales = inject(LocalesServicio);
   private readonly indice = inject(IndiceServicio);
   readonly escenarioClave = signal('balanceado');
   readonly pesos = signal<Record<string, number>>({});
@@ -222,6 +230,10 @@ export class ResumenPagina {
         this.restaurar();
       }
     });
+  }
+
+  ngOnInit(): void {
+    void this.locales.cargar();
   }
 
   pesoVisible(variable: string): number {

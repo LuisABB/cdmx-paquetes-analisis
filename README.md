@@ -68,6 +68,7 @@ Al terminar revisa:
 - `outputs/tables/`
 - `outputs/charts/`
 - `dashboard/public/data/dashboard_data.json`
+- `dashboard/public/data/tecnocasa_locales_cdmx.json` (si existe `data/derived/tecnocasa_locales_cdmx.json`)
 - `dashboard/public/data/geo/` (alcaldías, Metro y Metrobús)
 
 El pipeline no necesita internet: lee `data/raw/` y `data/derived/`.
@@ -83,11 +84,13 @@ npm install
 npm start
 ```
 
+`npm start` vuelve a consultar tecnocasa.mx (`python3 scripts/refresh_tecnocasa.py --allow-fallback`) y después levanta el tablero. Si no hay internet o Tecnocasa falla, se conserva el JSON anterior y el arranque sigue. Para abrir el tablero sin esperar el scraping: `npm run start:fast`. Un refresco manual: `npm run refresh:locales`.
+
 Luego abre [http://localhost:4200](http://localhost:4200).
 
 Vistas incluidas:
 
-- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías y un mapa interactivo (coropleta, mejores zonas, Metro y Metrobús).
+- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías y un mapa interactivo (coropleta, mejores zonas, Metro, Metrobús y locales comerciales de Tecnocasa en venta y renta).
 - Alcaldías, colonias y códigos postales, clusters/PCA, transporte ETUP, evolución poblacional y fuentes.
 
 Para recompilar:
@@ -157,6 +160,7 @@ Módulos principales:
 | `src/report.py` | Reporte en español |
 | `src/dashboard_export.py` | JSON tipado para el dashboard Angular |
 | `src/geo.py` | Cruce de coordenadas y copia de GeoJSON al tablero |
+| `scripts/refresh_tecnocasa.py` | Refresco de locales Tecnocasa con la librería estándar |
 
 ## Fuentes y limitaciones
 

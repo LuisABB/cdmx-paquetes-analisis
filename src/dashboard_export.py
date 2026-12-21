@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -13,11 +14,13 @@ import pandas as pd
 
 from src.config import (
     DASHBOARD_DATA_PATH,
+    DASHBOARD_TECNOCASA_JSON,
     ESCENARIOS_ALCALDIA,
     ESCENARIOS_COLONIA,
     FILES,
     MIN_UNIDADES_COLONIA,
     N_ALCALDIAS,
+    TECNOCASA_LOCALES_JSON,
     VARS_CLUSTER,
 )
 from src.geo import (
@@ -591,12 +594,31 @@ def construir_payload(contexto: dict) -> dict[str, Any]:
     }
 
 
+def copiar_tecnocasa_dashboard(
+    origen: Path | None = None,
+    destino: Path | None = None,
+) -> Path | None:
+    """Copia el JSON de locales Tecnocasa al tablero si el archivo existe.
+
+    Si falta, no falla: el resto del pipeline y el dashboard siguen funcionando.
+    Copia bytes tal cual; no reescribe precios, m², coordenadas ni URLs.
+    """
+    fuente = Path(origen) if origen is not None else TECNOCASA_LOCALES_JSON
+    if not fuente.exists():
+        return None
+    ruta = Path(destino) if destino is not None else DASHBOARD_TECNOCASA_JSON
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(fuente, ruta)
+    return ruta
+
+
 def exportar_dashboard(contexto: dict, destino: Path | None = None) -> Path:
     """Escribe dashboard/public/data/dashboard_data.json y devuelve la ruta."""
     ruta = Path(destino) if destino is not None else DASHBOARD_DATA_PATH
     ruta.parent.mkdir(parents=True, exist_ok=True)
     payload = construir_payload(contexto)
     copiar_geojson_dashboard()
+    copiar_tecnocasa_dashboard()
     ruta.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False),
         encoding="utf-8",
