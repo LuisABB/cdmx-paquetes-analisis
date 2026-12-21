@@ -13,7 +13,8 @@ import {
   AlcaldiaRankingVivo,
   Colonia,
 } from '../modelos/dashboard.modelos';
-import { fmt1, fmt2, fmtEntero, fmtPct } from '../utilidades/formato';
+import { ALCALDIAS_HUECO, LocalTecnocasa } from '../modelos/locales.modelos';
+import { fmt1, fmt2, fmtEntero, fmtMoneda, fmtPct } from '../utilidades/formato';
 
 const CENTRO_CDMX: L.LatLngExpression = [19.32, -99.14];
 const ZOOM_CDMX = 10;
@@ -101,6 +102,12 @@ const REDES_COMPETENCIA: RedCompetencia[] = [
   { clave: 'Pickit', etiqueta: 'Pickit', conteo: 301, color: '#00A878', borde: '#ffffff', radio: 4.5 },
 ];
 
+const ICONO_CASA = `
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+    <path d="M3.5 14.5 16 4l12.5 10.5V28H3.5Z" fill="#16324f" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="13" y="18" width="6" height="10" fill="#ffffff"/>
+  </svg>`;
+
 @Component({
   selector: 'app-mapa-cdmx',
   template: `
@@ -134,6 +141,39 @@ const REDES_COMPETENCIA: RedCompetencia[] = [
           </label>
         }
       </div>
+      <div class="controles-mapa locales-tecnocasa">
+        <span class="etiqueta-grupo">Locales Tecnocasa:</span>
+        <label>
+          <input type="checkbox" [checked]="verVenta()" (change)="toggleLocal('venta', $event)" />
+          <i class="icono-casa-leyenda" aria-hidden="true"></i>
+          Venta ({{ conteoVentaVisible() }}/{{ conteoVentaTotal() }})
+        </label>
+        <label>
+          <input type="checkbox" [checked]="verRenta()" (change)="toggleLocal('renta', $event)" />
+          <i class="icono-renta-leyenda">$</i>
+          Renta ({{ conteoRentaVisible() }}/{{ conteoRentaTotal() }})
+        </label>
+        <label class="campo campo-compacto">
+          Alcaldía
+          <select [value]="alcaldiaLocal()" (change)="cambiarAlcaldiaLocal($event)">
+            <option value="">Todas</option>
+            @for (nombre of alcaldiasLocales(); track nombre) {
+              <option [value]="nombre">{{ nombre }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" [checked]="soloHueco()" (change)="cambiarHueco($event)" />
+          Solo zonas con hueco
+        </label>
+        <label class="campo campo-compacto">
+          Precio máximo (MXN)
+          <input type="number" min="0" [value]="precioMax()" (input)="cambiarPrecioMax($event)" placeholder="Sin tope" />
+        </label>
+        @if (fechaLocales()) {
+          <span class="fecha-locales">Actualizado: {{ fechaLocales() }}</span>
+        }
+      </div>
       <div #lienzo class="lienzo-mapa" role="img" aria-label="Mapa interactivo de la Ciudad de México"></div>
       <div class="leyenda">
         <div>
@@ -152,6 +192,10 @@ const REDES_COMPETENCIA: RedCompetencia[] = [
           <strong>Transporte</strong>
           <p><i class="linea metro"></i> Metro (trazo sólido) · <i class="linea metrobus"></i> Metrobús (trazo discontinuo)</p>
           <p><i class="estacion"></i> Círculos blancos con borde de color: estaciones</p>
+        </div>
+        <div>
+          <strong>Locales Tecnocasa</strong>
+          <p><i class="icono-casa-leyenda" aria-hidden="true"></i> Venta · <i class="icono-renta-leyenda">$</i> Renta</p>
         </div>
       </div>
       @if (hayCompetenciaActiva()) {
@@ -203,9 +247,12 @@ const REDES_COMPETENCIA: RedCompetencia[] = [
       background: #e7eef2;
       z-index: 0;
     }
+    .campo-compacto select,
+    .campo-compacto input { min-width: 150px; }
+    .fecha-locales { color: #5c6773; font-size: 0.9rem; }
     .leyenda {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.8rem;
       font-size: 0.92rem;
     }
@@ -255,6 +302,8 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
   readonly ranking = input.required<AlcaldiaRankingVivo[]>();
   readonly colonias = input.required<Colonia[]>();
   readonly escenario = input.required<string>();
+  readonly locales = input<LocalTecnocasa[]>([]);
+  readonly fechaLocales = input<string | null>(null);
 
   readonly verAlcaldias = signal(true);
   readonly verZonas = signal(true);
@@ -270,6 +319,11 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     PuntoPost: false,
     Pickit: false,
   });
+  readonly verVenta = signal(true);
+  readonly verRenta = signal(true);
+  readonly alcaldiaLocal = signal('');
+  readonly soloHueco = signal(false);
+  readonly precioMax = signal('');
 
   private readonly lienzo = viewChild.required<ElementRef<HTMLDivElement>>('lienzo');
   private mapa: L.Map | null = null;
@@ -280,6 +334,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
   private capaEstacionesMetro: L.GeoJSON | null = null;
   private capaEstacionesMetrobus: L.GeoJSON | null = null;
   private capasCompetencia = new Map<string, L.GeoJSON>();
+  private capaLocales: L.LayerGroup | null = null;
   private rendererCompetencia: L.Canvas | null = null;
   private alcaldiasGeo: ColeccionAlcaldias | null = null;
   private vistaLista = false;
@@ -295,6 +350,12 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
       this.verMetrobus();
       this.redesActivas();
       this.topN();
+      this.locales();
+      this.verVenta();
+      this.verRenta();
+      this.alcaldiaLocal();
+      this.soloHueco();
+      this.precioMax();
       if (this.vistaLista) {
         this.pintarCapas();
       }
@@ -316,14 +377,19 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     this.mapa.createPane('estacionesTransporte');
     this.mapa.createPane('competenciaRedes');
     this.mapa.createPane('zonasPrioritarias');
+    this.mapa.createPane('localesTecnocasa');
     const paneLineas = this.mapa.getPane('lineasTransporte');
     const paneEstaciones = this.mapa.getPane('estacionesTransporte');
     const paneCompetencia = this.mapa.getPane('competenciaRedes');
     const paneZonas = this.mapa.getPane('zonasPrioritarias');
+    const paneLocales = this.mapa.getPane('localesTecnocasa');
     if (paneLineas) paneLineas.style.zIndex = '410';
     if (paneEstaciones) paneEstaciones.style.zIndex = '450';
     if (paneCompetencia) paneCompetencia.style.zIndex = '520';
     if (paneZonas) paneZonas.style.zIndex = '650';
+    if (paneLocales) paneLocales.style.zIndex = '680';
+    const panePopup = this.mapa.getPane('popupPane');
+    if (panePopup) panePopup.style.zIndex = '750';
     this.rendererCompetencia = L.canvas({ pane: 'competenciaRedes', padding: 0.3 });
     this.mapa.on('zoomend', () => this.actualizarRadiosEstaciones());
     this.vistaLista = true;
@@ -359,6 +425,46 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
   toggleRed(clave: string, evento: Event): void {
     const activo = (evento.target as HTMLInputElement).checked;
     this.redesActivas.update((actual) => ({ ...actual, [clave]: activo }));
+  }
+
+  toggleLocal(operacion: 'venta' | 'renta', evento: Event): void {
+    const activo = (evento.target as HTMLInputElement).checked;
+    if (operacion === 'venta') this.verVenta.set(activo);
+    if (operacion === 'renta') this.verRenta.set(activo);
+  }
+
+  cambiarAlcaldiaLocal(evento: Event): void {
+    this.alcaldiaLocal.set((evento.target as HTMLSelectElement).value);
+  }
+
+  cambiarHueco(evento: Event): void {
+    this.soloHueco.set((evento.target as HTMLInputElement).checked);
+  }
+
+  cambiarPrecioMax(evento: Event): void {
+    this.precioMax.set((evento.target as HTMLInputElement).value);
+  }
+
+  alcaldiasLocales(): string[] {
+    return [...new Set(this.locales().map((fila) => fila.alcaldia))].sort((a, b) =>
+      a.localeCompare(b, 'es-MX'),
+    );
+  }
+
+  conteoVentaTotal(): number {
+    return this.locales().filter((fila) => fila.operacion === 'venta').length;
+  }
+
+  conteoRentaTotal(): number {
+    return this.locales().filter((fila) => fila.operacion === 'renta').length;
+  }
+
+  conteoVentaVisible(): number {
+    return this.localesVisibles().filter((fila) => fila.operacion === 'venta').length;
+  }
+
+  conteoRentaVisible(): number {
+    return this.localesVisibles().filter((fila) => fila.operacion === 'renta').length;
   }
 
   centrar(): void {
@@ -427,6 +533,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     this.capaMetrobus?.remove();
     this.capaEstacionesMetro?.remove();
     this.capaEstacionesMetrobus?.remove();
+    this.capaLocales?.remove();
     for (const capa of this.capasCompetencia.values()) {
       capa.remove();
     }
@@ -514,7 +621,96 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
     if (this.verZonas() && this.capaZonas) {
       this.capaZonas.addTo(this.mapa);
     }
+    this.capaLocales = L.layerGroup();
+    for (const local of this.localesVisibles()) {
+      const marca = L.marker([local.latitud, local.longitud], {
+        pane: 'localesTecnocasa',
+        icon: this.iconoLocal(local.operacion),
+        keyboard: true,
+        title: `${local.operacion === 'venta' ? 'Venta' : 'Renta'} · ${local.colonia}`,
+      });
+      marca.bindPopup(this.htmlLocal(local));
+      this.capaLocales.addLayer(marca);
+    }
+    if (this.capaLocales.getLayers().length) {
+      this.capaLocales.addTo(this.mapa);
+    }
     this.actualizarRadiosEstaciones();
+  }
+
+  private localesBase(): LocalTecnocasa[] {
+    const alcaldia = this.alcaldiaLocal();
+    const hueco = this.soloHueco();
+    const tope = this.precioMax().trim() ? Number(this.precioMax()) : null;
+    return this.locales().filter((fila) => {
+      if (hueco && !(ALCALDIAS_HUECO as readonly string[]).includes(fila.alcaldia)) {
+        return false;
+      }
+      if (alcaldia && fila.alcaldia !== alcaldia) {
+        return false;
+      }
+      if (tope != null && Number.isFinite(tope) && fila.precio_mxn > tope) {
+        return false;
+      }
+      return fila.latitud != null && fila.longitud != null;
+    });
+  }
+
+  private localesVisibles(): LocalTecnocasa[] {
+    return this.localesBase().filter((fila) =>
+      fila.operacion === 'venta' ? this.verVenta() : this.verRenta(),
+    );
+  }
+
+  private iconoLocal(operacion: 'venta' | 'renta'): L.DivIcon {
+    if (operacion === 'venta') {
+      return L.divIcon({
+        className: 'marcador-local venta',
+        html: ICONO_CASA,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -26],
+      });
+    }
+    return L.divIcon({
+      className: 'marcador-local renta',
+      html: '<span class="icono-renta-mapa">$</span>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 26],
+      popupAnchor: [0, -24],
+    });
+  }
+
+  private htmlLocal(local: LocalTecnocasa): string {
+    const m2 = local.superficie_m2 == null ? 'N/D' : `${fmtEntero(local.superficie_m2)} m²`;
+    const precioM2 = local.precio_m2 == null ? 'N/D' : fmtMoneda(local.precio_m2);
+    const hueco =
+      local.rapiboy_1km === 0 && local.ampm_1km === 0
+        ? '<br>Sin Rapiboy ni AMPM a 1 km'
+        : '';
+    const url = local.url.startsWith('https://tecnocasa.mx/')
+      ? local.url
+      : 'https://tecnocasa.mx/';
+    return (
+      `<strong>Operación: ${local.operacion === 'venta' ? 'Venta' : 'Renta'}</strong><br>` +
+      `${this.escapar(local.colonia)} · ${this.escapar(local.alcaldia)}<br>` +
+      `Score local: ${fmt1(local.score_local)}<br>` +
+      `Precio: ${fmtMoneda(local.precio_mxn)} · Superficie: ${m2} · Precio/m²: ${precioM2}<br>` +
+      `Metro: ${this.escapar(local.metro_cercano)} (${fmtEntero(local.dist_metro_m)} m)<br>` +
+      `Metrobús: ${this.escapar(local.metrobus_cercano)} (${fmtEntero(local.dist_metrobus_m)} m)<br>` +
+      `Competencia 500 m / 1 km: ${local.competencia_500m} / ${local.competencia_1km}` +
+      hueco +
+      `<br>${this.escapar(local.descripcion_corta)}<br>` +
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">Ver en Tecnocasa ↗</a>`
+    );
+  }
+
+  private escapar(texto: string): string {
+    return texto
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
   }
 
   private crearCapasCompetencia(coleccion: ColeccionCompetencia): void {

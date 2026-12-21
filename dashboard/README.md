@@ -1,6 +1,6 @@
 # Dashboard Angular — CDMX paquetes
 
-Tablero local en español. Lee `public/data/dashboard_data.json` y las capas de `public/data/geo/`, generadas por `python run_pipeline.py` en la raíz del repositorio. El mapa de `/resumen` usa polígonos de alcaldías, coordenadas DENUE de colonias y líneas GTFS de Metro y Metrobús. La pestaña `/locales` lee `public/data/tecnocasa_locales_cdmx.json` con los 152 locales comerciales de Tecnocasa.
+Tablero local en español. Lee `public/data/dashboard_data.json` y las capas de `public/data/geo/`, generadas por `python run_pipeline.py` en la raíz del repositorio. El mapa de `/resumen` usa polígonos de alcaldías, coordenadas DENUE de colonias, líneas GTFS de Metro y Metrobús, y los locales comerciales de Tecnocasa de `public/data/tecnocasa_locales_cdmx.json` (casa = venta, `$` = renta).
 
 ## Requisitos
 

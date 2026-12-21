@@ -152,76 +152,41 @@ select {
   background: white;
 }
 
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.marcador-local {
+  background: transparent;
+  border: 0;
 }
 
-.pills button {
-  border: 1px solid var(--linea);
-  background: white;
-  color: var(--marino);
-  border-radius: 999px;
-  padding: 0.4rem 0.85rem;
-  cursor: pointer;
-}
-
-.pills button.activo {
-  background: var(--acento);
-  border-color: var(--acento);
-  color: white;
-}
-
-.badge {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: #e7f3f2;
-  color: var(--acento);
-}
-
-.badge.hueco {
-  background: #fff1e4;
-  color: #9a4b16;
-}
-
-.badge.top {
-  background: #e8eef6;
-  color: var(--marino);
-}
-
-.badge.venta {
-  background: #e8eef6;
-  color: var(--marino);
-}
-
-.badge.renta {
-  background: #fdeee4;
-  color: #9a4b16;
-}
-
-.chip-ok {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: #e5f4ea;
-  color: var(--ok);
-}
-
-.score-badge {
+.icono-renta-mapa,
+.icono-renta-leyenda {
   display: inline-flex;
-  min-width: 3.2rem;
+  align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  padding: 0.15rem 0.4rem;
-  font-weight: 700;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #c45c26;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #7a2e0d;
+}
+
+.icono-renta-leyenda {
+  width: 18px;
+  height: 18px;
+  font-size: 0.78rem;
+}
+
+.icono-casa-leyenda {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
   background: #16324f;
-  color: white;
+  clip-path: polygon(50% 0, 100% 42%, 82% 42%, 82% 100%, 18% 100%, 18% 42%, 0 42%);
+  vertical-align: middle;
 }
 
 .aviso {

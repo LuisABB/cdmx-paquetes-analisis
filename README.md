@@ -90,8 +90,7 @@ Luego abre [http://localhost:4200](http://localhost:4200).
 
 Vistas incluidas:
 
-- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías y un mapa interactivo (coropleta, mejores zonas, Metro y Metrobús).
-- Locales comerciales de Tecnocasa (venta y renta) con filtros, mapa y ranking por `score_local`.
+- Resumen y simulador de escenarios, con sliders de pesos que recalculan el ranking de las 16 alcaldías y un mapa interactivo (coropleta, mejores zonas, Metro, Metrobús y locales comerciales de Tecnocasa en venta y renta).
 - Alcaldías, colonias y códigos postales, clusters/PCA, transporte ETUP, evolución poblacional y fuentes.
 
 Para recompilar:

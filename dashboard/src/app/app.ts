@@ -13,7 +13,6 @@ export class App implements OnInit {
 
   readonly enlaces = [
     { ruta: '/resumen', texto: 'Resumen y escenarios' },
-    { ruta: '/locales', texto: 'Locales (Tecnocasa)' },
     { ruta: '/alcaldias', texto: 'Alcaldías' },
     { ruta: '/colonias', texto: 'Colonias y CP' },
     { ruta: '/clusters', texto: 'Clusters y PCA' },
