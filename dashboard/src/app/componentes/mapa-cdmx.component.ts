@@ -692,7 +692,7 @@ export class MapaCdmxComponent implements AfterViewInit, OnDestroy {
       ? local.url
       : 'https://tecnocasa.mx/';
     return (
-      `<strong>Operación: ${local.operacion === 'venta' ? 'Venta' : 'Renta'}</strong><br>` +
+      `<strong>Operación: <span class="${local.operacion === 'renta' ? 'badge-renta-popup' : 'badge-venta-popup'}">${local.operacion === 'venta' ? 'Venta' : 'Renta'}</span></strong><br>` +
       `${this.escapar(local.colonia)} · ${this.escapar(local.alcaldia)}<br>` +
       `Score local: ${fmt1(local.score_local)}<br>` +
       `Precio: ${fmtMoneda(local.precio_mxn)} · Superficie: ${m2} · Precio/m²: ${precioM2}<br>` +

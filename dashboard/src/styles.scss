@@ -165,13 +165,13 @@ select {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #c45c26;
+  background: #15803d;
   color: #ffffff;
   font-weight: 800;
   font-size: 1.05rem;
   line-height: 1;
   border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px #7a2e0d;
+  box-shadow: 0 0 0 1px #14532d;
 }
 
 .icono-renta-leyenda {
@@ -179,6 +179,18 @@ select {
   height: 18px;
   font-size: 0.78rem;
 }
+
+.badge-venta-popup,
+.badge-renta-popup {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.badge-venta-popup { background: #16324f; }
+.badge-renta-popup { background: #15803d; }
 
 .icono-casa-leyenda {
   display: inline-block;
